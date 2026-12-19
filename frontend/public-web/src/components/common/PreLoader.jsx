@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Scale } from "lucide-react";
-import "../../styles/Preloader.css";
+import "../../styles/PreLoader.css";
 
 function Preloader() {
   const [visible, setVisible] = useState(true);
