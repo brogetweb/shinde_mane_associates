@@ -86,6 +86,7 @@ import {
 } from "lucide-react";
 import useAboutContent from "../../hooks/useAboutContent";
 import AboutUsImg from "../../assets/aboutUS.jpeg";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 
 export default function AboutSection() {
   const { aboutContent, loading, error } = useAboutContent();
@@ -200,9 +201,8 @@ export default function AboutSection() {
   ].filter(Boolean);
 
   const portraitSrc =
-    content?.portraitImage ||
-    aboutContent?.portraitImage ||
-    AboutUsImg ;
+    resolveMediaUrl(content?.portraitImage || aboutContent?.portraitImage) ||
+    AboutUsImg;
 
   const firmLabelTop =
     content?.firmShortName || aboutContent?.firmShortName || "MANE, SHINDE";

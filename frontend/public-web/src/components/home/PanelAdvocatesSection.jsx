@@ -76,6 +76,7 @@
 import { useEffect, useState } from "react";
 import SectionHeading from "../common/SectionHeading";
 import API from "../../services/api";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 import KrishnaKardeLogo from "../../assets/karde_logo.png";
 import FarmandFieldLogo from "../../assets/farmandfield_logo.jpg";
 import obenolChemicalsLogo from "../../assets/obenol_logo.png";
@@ -104,7 +105,7 @@ function normalizeOrganisation(entry, index) {
 
   return {
     name: entry?.name || entry?.title || entry?.organisation || "",
-    image: entry?.image || entry?.logo || fallbackImage,
+    image: resolveMediaUrl(entry?.image || entry?.logo) || fallbackImage,
   };
 }
 

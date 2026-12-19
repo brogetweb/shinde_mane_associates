@@ -89,6 +89,7 @@ import {
   BriefcaseBusiness,
 } from "lucide-react";
 import useTeamMembers from "../../hooks/useTeamMembers";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 
 export default function TeamSection() {
   const { teamMembers, loading, error } = useTeamMembers();
@@ -263,11 +264,7 @@ export default function TeamSection() {
                     // const image = details.image || member.image || "";
                      const image = member?.image || member?.photo || member?.avatar;
 
-const imageUrl = image
-  ? image.startsWith("http")
-    ? image
-    : `http://localhost:5000${image.startsWith("/") ? image : `/${image}`}`
-  : "";
+const imageUrl = resolveMediaUrl(image);
 
                     return (
                       <article

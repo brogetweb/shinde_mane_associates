@@ -821,8 +821,6 @@ html[data-theme="dark"] .law-navbar.is-scrolled {
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
 }
 
-
-/
 @media (min-width: 1440px) {
   .navbar-container {
     width: min(92%, 1500px);

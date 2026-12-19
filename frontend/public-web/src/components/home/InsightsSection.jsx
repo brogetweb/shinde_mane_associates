@@ -102,6 +102,7 @@ import {
   UserRound,
 } from "lucide-react";
 import useInsights from "../../hooks/useInsights";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 
 export default function InsightsSection() {
   const { insights, loading, error } = useInsights("blog");
@@ -295,7 +296,7 @@ export default function InsightsSection() {
                         <div className="blog-card-image">
                           {details.image && (
                             <img
-                              src={details.image}
+                              src={resolveMediaUrl(details.image)}
                               alt={item.title}
                               loading="lazy"
                             />

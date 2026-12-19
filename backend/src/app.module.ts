@@ -10,7 +10,8 @@ import { WebsiteVisitsModule } from './website-visits/website-visits.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
 import { CasesModule } from './cases/cases.module.js';
 import { DocumentsModule } from './documents/documents.module.js';
-
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
 
 @Module({
   imports: [
@@ -35,5 +36,7 @@ import { DocumentsModule } from './documents/documents.module.js';
     CasesModule,
     DocumentsModule,
   ],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

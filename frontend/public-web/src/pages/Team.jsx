@@ -119,6 +119,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Scale } from "lucide-react";
 import useTeamMembers from "../hooks/useTeamMembers";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 
 function getInitials(name = "") {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -133,11 +134,7 @@ function TeamMemberCard({ member, index, fallbackLabel }) {
   // const image = member?.image || member?.photo || member?.avatar;
  const image = member?.image || member?.photo || member?.avatar;
 
-const imageUrl = image
-  ? image.startsWith("http")
-    ? image
-    : `http://localhost:5000${image.startsWith("/") ? image : `/${image}`}`
-  : "";
+const imageUrl = resolveMediaUrl(image);
   const memberKey = member?.id ?? member?._id ?? `${name}-${index}`;
   const formattedNumber = String(index + 1).padStart(2, "0");
 

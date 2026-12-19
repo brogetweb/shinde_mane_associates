@@ -15,17 +15,12 @@ import {
 } from '@nestjs/common';
 
 import { FileInterceptor } from '@nestjs/platform-express';
-import { diskStorage } from 'multer';
-import { extname, join } from 'path';
-import { mkdirSync } from 'fs';
-import { randomUUID } from 'crypto';
+import { memoryStorage } from 'multer';
+import { extname } from 'path';
 import type { Response } from 'express';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { DocumentsService } from './documents.service.js';
-
-const storagePath = join(process.cwd(), 'private-uploads', 'cases');
-mkdirSync(storagePath, { recursive: true });
 
 const allowedExtensions = [
   '.pdf',
@@ -44,13 +39,7 @@ export class DocumentsController {
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: diskStorage({
-        destination: storagePath,
-        filename: (_req, file, callback) => {
-          const extension = extname(file.originalname).toLowerCase();
-          callback(null, `${randomUUID()}${extension}`);
-        },
-      }),
+      storage: memoryStorage(),
       limits: {
         fileSize: 20 * 1024 * 1024,
       },
@@ -92,9 +81,7 @@ export class DocumentsController {
     @Param('id') id: string,
     @Res() response: Response,
   ) {
-    const document = await this.documentsService.findOne(id);
-
-    response.download(document.filePath, document.originalName);
+    await this.documentsService.download(id, response);
   }
 
   @Delete(':id')

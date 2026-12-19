@@ -281,6 +281,7 @@ import {
   Check,
 } from "lucide-react";
 import useExpertiseAreas from "../hooks/useExpertiseAreas";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 import ourExpertiseApproachImg from "../assets/ourExpertiseapproch.avif";
 import ExpertiseBannerImg from "../assets/expertiseBanner.jpeg";
 import Expertise1 from "../assets/expertise1.avif";
@@ -494,8 +495,7 @@ function Expertise() {
                   ? area.services
                   : [];
                 const cardImage =
-                  area.image ||
-                  area.data?.image ||
+                  resolveMediaUrl(area.image || area.data?.image) ||
                   areaImages[index % areaImages.length];
 
                 return (

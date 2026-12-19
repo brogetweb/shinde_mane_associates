@@ -181,6 +181,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useInsights from "../hooks/useInsights";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 import {
   ArrowUpRight,
   BookOpen,
@@ -331,7 +332,7 @@ export default function Insights() {
                         {image && (
                           <figure className="insights-card-image">
                             <img
-                              src={image}
+                              src={resolveMediaUrl(image)}
                               alt={item.title}
                               loading="lazy"
                             />

@@ -1,10 +1,12 @@
 
+import { resolveMediaUrl } from "../../utils/mediaUrl";
+
 export default function TeamCard({ member }) {
   return (
     <article className="team-card">
       <div className="team-card-image">
         <img
-          src={member.image}
+          src={resolveMediaUrl(member.image)}
           alt={member.name}
           loading="lazy"
           onError={(event) => {

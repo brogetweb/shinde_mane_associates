@@ -118,6 +118,7 @@
 import { useEffect, useState } from "react";
 import { Scale, Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import useTestimonials from "../../hooks/useTestimonials";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 
 export default function TestimonialsSection() {
   const { testimonials, loading, error } = useTestimonials();
@@ -251,7 +252,7 @@ export default function TestimonialsSection() {
                     {details.image && (
                       <img
                         className="testimonial-avatar"
-                        src={details.image}
+                        src={resolveMediaUrl(details.image)}
                         alt={clientName}
                         loading="lazy"
                       />

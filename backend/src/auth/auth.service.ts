@@ -28,7 +28,7 @@ export class AuthService implements OnModuleInit {
 
     if (!name || !email || !password) {
       throw new Error(
-        'ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env',
+        'ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD must be set in environment variables',
       );
     }
 
