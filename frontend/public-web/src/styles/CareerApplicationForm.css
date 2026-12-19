@@ -1,0 +1,516 @@
+/* ==========================================================================
+   CAREER APPLICATION FORM — EDITORIAL CHAMBERS DOSSIER
+   Palette: Royal Burgundy (#642d3d), Wine (#351e29),
+            Champagne Gold (#c6a477), Ivory (#fbf7f0)
+========================================================================== */
+
+.career-application-section {
+  --caf-burgundy: #642d3d;
+  --caf-wine: #351e29;
+  --caf-gold: #c6a477;
+  --caf-gold-deep: #9b7342;
+  --caf-ink: #2b1d19;
+  --caf-muted: #67554e;
+  --caf-bg: #f6f0e9;
+  --caf-surface: #fbf7f0;
+  --caf-field: #fffdf9;
+  --caf-rule: rgba(100, 45, 61, 0.16);
+  --caf-gold-rule: rgba(198, 164, 119, 0.45);
+  --caf-shadow: 0 18px 44px rgba(53, 30, 41, 0.08);
+  --caf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  background: var(--caf-bg);
+  color: var(--caf-ink);
+  padding: 96px 24px;
+  scroll-margin-top: 100px;
+}
+
+.career-application-section .section-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.career-application-heading {
+  max-width: 720px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.career-application-heading .career-eyebrow {
+  display: inline-block;
+  color: var(--caf-gold-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.career-application-heading h2 {
+  margin: 0 0 14px;
+  color: var(--caf-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.career-application-heading p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--caf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.career-heading-rule {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, var(--caf-burgundy), var(--caf-gold));
+}
+
+/* =========================================
+   DOSSIER CARD & NUMBERED FIELDSETS
+========================================= */
+
+.career-application-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 48px;
+  background: var(--caf-surface);
+  border: 1px solid var(--caf-gold-rule);
+  border-top: 3px solid var(--caf-burgundy);
+  border-radius: 6px;
+  box-shadow: var(--caf-shadow);
+}
+
+.career-form-block {
+  border: none;
+  margin: 0 0 34px;
+  padding: 0 0 34px;
+  border-bottom: 1px solid var(--caf-rule);
+  min-width: 0;
+}
+
+.career-form-block--last {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.career-block-header {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 0;
+}
+
+.career-block-header + .career-form-grid {
+  clear: both;
+}
+
+.career-block-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--caf-burgundy), var(--caf-wine));
+  border: 1px solid var(--caf-gold);
+  color: #fffdf9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.career-block-title {
+  color: var(--caf-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   FORM GRID & INPUTS
+========================================= */
+
+.career-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+}
+
+.career-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.career-form-full {
+  grid-column: 1 / -1;
+}
+
+.career-form-group > label {
+  color: var(--caf-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.career-form-group > label span {
+  color: var(--caf-burgundy);
+  margin-left: 2px;
+}
+
+.career-form-group input:not([type="file"]),
+.career-form-group textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 15px;
+  border: 1px solid rgba(100, 45, 61, 0.22);
+  border-radius: 4px;
+  outline: none;
+  background: var(--caf-field);
+  color: var(--caf-ink);
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.25s var(--caf-ease),
+    box-shadow 0.25s var(--caf-ease),
+    background-color 0.25s var(--caf-ease);
+}
+
+.career-form-group input::placeholder,
+.career-form-group textarea::placeholder {
+  color: #96857f;
+  font-size: 13px;
+}
+
+.career-form-group input:focus,
+.career-form-group textarea:focus {
+  border-color: var(--caf-burgundy);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(100, 45, 61, 0.12);
+}
+
+.career-form-group textarea {
+  min-height: 136px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.career-form-group input[type="date"] {
+  cursor: pointer;
+}
+
+/* =========================================
+   CV UPLOAD ZONE
+========================================= */
+
+.career-file-upload {
+  position: relative;
+  min-height: 164px;
+  padding: 26px 20px;
+  border: 1.5px dashed rgba(155, 115, 66, 0.65);
+  border-radius: 6px;
+  background: var(--caf-field);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--caf-ease),
+    background-color 0.25s var(--caf-ease),
+    transform 0.25s var(--caf-ease);
+}
+
+.career-file-upload:hover,
+.career-file-upload.is-dragging {
+  border-color: var(--caf-burgundy);
+  background: rgba(198, 164, 119, 0.1);
+}
+
+.career-file-upload.has-file {
+  border-style: solid;
+  border-color: var(--caf-burgundy);
+  background: rgba(100, 45, 61, 0.03);
+}
+
+.career-file-icon-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(100, 45, 61, 0.08);
+  border: 1px solid rgba(198, 164, 119, 0.55);
+  color: var(--caf-burgundy);
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--caf-ease), background-color 0.25s var(--caf-ease);
+}
+
+.career-file-upload:hover .career-file-icon-ring {
+  transform: translateY(-2px);
+  background: var(--caf-burgundy);
+  color: #fffdf9;
+}
+
+.career-file-label {
+  max-width: 100%;
+  color: var(--caf-wine);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.career-file-meta {
+  color: var(--caf-muted);
+  font-size: 12px;
+}
+
+.career-file-clear {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 45, 61, 0.25);
+  background: #fffdf9;
+  color: var(--caf-burgundy);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.career-file-clear:hover {
+  background: var(--caf-burgundy);
+  color: #fffdf9;
+}
+
+.career-file-upload input[type="file"] {
+  display: none;
+}
+
+/* =========================================
+   STATUS ALERTS, SUBMIT & FOOTER NOTE
+========================================= */
+
+.career-form-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-top: 24px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.career-form-message.error {
+  background: #fdf0ef;
+  color: #942c24;
+  border: 1px solid #e5b8b4;
+}
+
+.career-form-message.success {
+  background: #eef7f0;
+  color: #1f5c34;
+  border: 1px solid #bdddc5;
+}
+
+.career-form-message svg {
+  flex-shrink: 0;
+}
+
+.career-form-footer {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.career-submit-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 224px;
+  padding: 15px 28px;
+  border: 1px solid var(--caf-gold);
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--caf-burgundy) 0%, var(--caf-wine) 100%);
+  color: #fffdf9;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(53, 30, 41, 0.16);
+  transition:
+    transform 0.25s var(--caf-ease),
+    box-shadow 0.25s var(--caf-ease),
+    background 0.25s var(--caf-ease),
+    color 0.25s var(--caf-ease);
+}
+
+.career-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(53, 30, 41, 0.24);
+  background: var(--caf-gold);
+  color: var(--caf-wine);
+}
+
+.career-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.career-form-note {
+  margin: 0;
+  color: var(--caf-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.career-form-note span {
+  color: var(--caf-burgundy);
+  font-weight: 700;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .career-application-section,
+.dark-theme .career-application-section,
+body.dark .career-application-section {
+  --caf-burgundy: #7b374b;
+  --caf-wine: #f6f0e9;
+  --caf-gold: #d4b07d;
+  --caf-gold-deep: #d4b07d;
+  --caf-ink: #f5efe8;
+  --caf-muted: #c2b2ae;
+  --caf-bg: #181115;
+  --caf-surface: #22171d;
+  --caf-field: #171014;
+  --caf-rule: rgba(212, 176, 125, 0.2);
+  --caf-gold-rule: rgba(212, 176, 125, 0.26);
+  --caf-shadow: 0 20px 46px rgba(6, 3, 5, 0.5);
+}
+
+[data-theme="dark"] .career-form-group input:not([type="file"]):focus,
+.dark-theme .career-form-group input:not([type="file"]):focus,
+body.dark .career-form-group input:not([type="file"]):focus,
+[data-theme="dark"] .career-form-group textarea:focus,
+.dark-theme .career-form-group textarea:focus,
+body.dark .career-form-group textarea:focus {
+  background: #1c1318;
+  border-color: #d4b07d;
+  box-shadow: 0 0 0 3px rgba(212, 176, 125, 0.16);
+}
+
+[data-theme="dark"] .career-file-icon-ring,
+.dark-theme .career-file-icon-ring,
+body.dark .career-file-icon-ring {
+  background: rgba(212, 176, 125, 0.12);
+  color: #e4c393;
+}
+
+[data-theme="dark"] .career-file-clear,
+.dark-theme .career-file-clear,
+body.dark .career-file-clear {
+  background: #22171d;
+  border-color: rgba(212, 176, 125, 0.35);
+  color: #e4c393;
+}
+
+[data-theme="dark"] .career-submit-btn:hover:not(:disabled),
+.dark-theme .career-submit-btn:hover:not(:disabled),
+body.dark .career-submit-btn:hover:not(:disabled) {
+  background: #d4b07d;
+  color: #181115;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .career-application-section {
+    padding: 76px 20px;
+  }
+
+  .career-application-form {
+    padding: 34px 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .career-application-section {
+    padding: 60px 14px;
+  }
+
+  .career-application-heading {
+    margin-bottom: 36px;
+  }
+
+  .career-application-form {
+    padding: 24px 18px;
+  }
+
+  .career-form-block {
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+  }
+
+  .career-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .career-form-full {
+    grid-column: auto;
+  }
+
+  .career-form-footer {
+    align-items: stretch;
+  }
+
+  .career-submit-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 380px) {
+  .career-application-form {
+    padding: 20px 14px;
+  }
+
+  .career-block-title {
+    font-size: 16px;
+  }
+}

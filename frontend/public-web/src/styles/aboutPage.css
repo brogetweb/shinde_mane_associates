@@ -1,0 +1,1477 @@
+
+
+
+
+/* =========================================
+   ABOUT PAGE - ROYAL BURGUNDY & CHAMPAGNE
+========================================= */
+
+.about-premium-page {
+  --about-burgundy: #642d3d;
+  --about-wine: #351e29;
+  --about-gold: #c6a477;
+  --about-ivory: #f6f0e9;
+  --about-text: #51464a;
+  --about-muted: #82777a;
+
+  overflow: hidden;
+  background: var(--about-ivory);
+  color: var(--about-wine);
+}
+
+.about-premium-page * {
+  box-sizing: border-box;
+}
+
+.about-loading-section {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--about-wine);
+}
+
+.about-loading-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(198, 164, 119, 0.25);
+  border-top-color: var(--about-burgundy);
+  border-radius: 50%;
+  animation: aboutSpin 0.8s linear infinite;
+}
+
+@keyframes aboutSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.about-premium-page [ref] {
+  position: relative;
+}
+
+.about-hero,
+.about-story-section,
+.about-approach-section,
+.about-practice-section,
+.about-vision-section,
+.about-why-section,
+.about-commitment-section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.about-hero {
+  position: relative;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(37, 19, 29, 0.96) 0%,
+      rgba(53, 30, 41, 0.91) 55%,
+      rgba(53, 30, 41, 0.72) 100%
+    ),
+    url("https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=2000&q=90")
+    center 45% / cover no-repeat;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(100, 45, 61, 0.38),
+      transparent 60%
+    );
+}
+
+.about-hero-container {
+  width: min(1240px, 90%);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+  padding: 105px 0 100px;
+}
+
+.about-hero-content {
+  max-width: 850px;
+  animation: aboutHeroEnter 1s ease both;
+}
+
+@keyframes aboutHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--about-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.about-hero-eyebrow span {
+  width: 28px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.about-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  color: #fffaf3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.about-hero-content > p {
+  max-width: 760px;
+  margin: 26px 0 0;
+  color: rgba(255, 250, 243, 0.78);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.about-hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 37px;
+  color: var(--about-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.about-hero-line {
+  width: 55px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.about-hero-seal {
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid rgba(198, 164, 119, 0.65);
+  border-radius: 50%;
+  color: var(--about-gold);
+
+  outline: 1px solid rgba(198, 164, 119, 0.22);
+  outline-offset: 10px;
+
+  animation: aboutSealFloat 5s ease-in-out infinite;
+}
+
+.about-hero-seal span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+@keyframes aboutSealFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+.about-hero-decoration {
+  position: absolute;
+  border: 1px solid rgba(198, 164, 119, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-hero-decoration-one {
+  width: 550px;
+  height: 550px;
+  top: -300px;
+  right: -140px;
+}
+
+.about-hero-decoration-two {
+  width: 380px;
+  height: 380px;
+  bottom: -260px;
+  right: 17%;
+}
+
+.about-hero-bottom-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--about-gold),
+    transparent
+  );
+}
+
+
+/* =========================================
+   OUR STORY - REUSE MAIN PAGE CLASSES
+========================================= */
+
+.about-story-section {
+  padding: 110px 5%;
+  background: var(--about-ivory);
+}
+
+.about-story-section .main-page-about-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.about-story-section .main-page-about-visual {
+  position: relative;
+  min-height: 520px;
+}
+
+.about-story-section .main-page-about-main-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 78%;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 22px 55px rgba(53, 30, 41, 0.16);
+}
+
+.about-story-section .main-page-about-main-image img,
+.about-story-section .main-page-about-secondary-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.9s ease;
+}
+
+.about-story-section .main-page-about-visual:hover img {
+  transform: scale(1.055);
+}
+
+.about-story-section .main-page-about-secondary-image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 245px;
+  overflow: hidden;
+  border: 8px solid var(--about-ivory);
+  box-shadow: 0 16px 40px rgba(53, 30, 41, 0.14);
+}
+
+.about-story-section .main-page-about-brand-seal {
+  position: absolute;
+  z-index: 2;
+  left: -22px;
+  bottom: 55px;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  background: var(--about-burgundy);
+  color: var(--about-gold);
+  border: 1px solid var(--about-gold);
+  outline: 1px solid var(--about-burgundy);
+  outline-offset: 5px;
+}
+
+.about-story-section .main-page-about-seal-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.about-story-section .main-page-about-seal-inner span {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.about-story-section .main-page-about-image-decoration {
+  position: absolute;
+  top: -18px;
+  right: 10px;
+  width: 130px;
+  height: 130px;
+  border-top: 1px solid var(--about-gold);
+  border-right: 1px solid var(--about-gold);
+}
+
+.about-story-section .main-page-about-content {
+  max-width: 590px;
+}
+
+.main-page-about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a17e55;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.main-page-about-eyebrow span {
+  width: 25px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.main-page-about-title {
+  margin: 20px 0 25px;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 49px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.main-page-about-description p {
+  margin: 0 0 17px;
+  color: var(--about-text);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.main-page-about-bottom-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.main-page-about-bottom-line span {
+  width: 42px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.main-page-about-bottom-line p {
+  margin: 0;
+  color: #a17e55;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   LEGAL APPROACH
+========================================= */
+
+.about-approach-section {
+  padding: 105px 5%;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(198, 164, 119, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #351e29, #482532);
+  color: var(--about-ivory);
+}
+
+.main-page-approach-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.main-page-approach-heading {
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.main-page-approach-eyebrow,
+.about-section-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: var(--about-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.main-page-approach-eyebrow span,
+.about-section-eyebrow span {
+  width: 25px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.main-page-approach-heading h2 {
+  margin: 20px 0 15px;
+  color: var(--about-burgundy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4.5vw, 54px);
+  font-weight: 500;
+}
+
+.main-page-approach-heading > p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--about-burgundy);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-section-heading-line {
+  display: block;
+  width: 55px;
+  height: 1px;
+  margin: 24px auto 0;
+  background: var(--about-gold);
+}
+
+.main-page-approach-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.main-page-approach-item {
+  position: relative;
+  min-width: 0;
+  min-height: 265px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+
+  color: var(--about-ivory);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(198, 164, 119, 0.25);
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.main-page-approach-item:hover,
+.main-page-approach-item.approach-active {
+  transform: translateY(-7px);
+  background: rgba(198, 164, 119, 0.1);
+  border-color: var(--about-gold);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+.main-page-approach-number {
+  color: var(--about-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+}
+
+.main-page-approach-icon {
+  width: 55px;
+  height: 55px;
+  margin: 20px 0;
+  display: grid;
+  place-items: center;
+  color: var(--about-gold);
+  border: 1px solid rgba(198, 164, 119, 0.45);
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease,
+    background 0.4s ease;
+}
+
+.main-page-approach-item:hover .main-page-approach-icon,
+.main-page-approach-item.approach-active .main-page-approach-icon {
+  color: var(--about-wine);
+  background: var(--about-gold);
+  transform: translateX(7px);
+}
+
+.main-page-approach-item-content {
+  display: block;
+  width: 100%;
+}
+
+.main-page-approach-title {
+  display: block;
+  color: var(--about-burgundy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.35;
+  visibility: visible;
+}
+
+.main-page-approach-description {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  color: rgba(246, 240, 233, 0.72);
+  font-size: 12px;
+  line-height: 1.75;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.35s ease,
+    margin 0.35s ease;
+}
+
+.main-page-approach-item:hover .main-page-approach-description,
+.main-page-approach-item.approach-active .main-page-approach-description {
+  max-height: 180px;
+  opacity: 1;
+  margin-top: 12px;
+}
+
+.main-page-approach-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(198, 164, 119, 0.5);
+  border-radius: 50%;
+}
+
+.main-page-approach-arrow span {
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--about-gold);
+  border-right: 1px solid var(--about-gold);
+  transform: rotate(45deg);
+}
+
+.main-page-approach-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.main-page-approach-footer span {
+  width: 35px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.main-page-approach-footer p {
+  margin: 0;
+  color: var(--about-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+
+/* =========================================
+   PRACTICE AREAS
+========================================= */
+
+.about-practice-section {
+  padding: 110px 5%;
+  background: #fffdf9;
+}
+
+.about-practice-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.about-practice-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.about-practice-heading h2 {
+  margin: 20px 0 15px;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4.5vw, 53px);
+  font-weight: 500;
+}
+
+.about-practice-heading > p {
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(198, 164, 119, 0.35);
+  border: 1px solid rgba(198, 164, 119, 0.35);
+}
+
+.about-practice-item {
+  position: relative;
+  min-height: 235px;
+  padding: 29px 28px;
+  background: #fffdf9;
+  overflow: hidden;
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease;
+  animation: aboutCardEnter 0.7s ease both;
+  animation-delay: calc(var(--practice-index, 0) * 70ms);
+}
+
+@keyframes aboutCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-practice-item:hover {
+  z-index: 1;
+  background: var(--about-burgundy);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(53, 30, 41, 0.12);
+}
+
+.about-practice-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.about-practice-number {
+  color: #b18c62;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+}
+
+.about-practice-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--about-gold);
+  background: var(--about-wine);
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.about-practice-item:hover .about-practice-icon {
+  color: var(--about-wine);
+  background: var(--about-gold);
+  transform: translateY(-4px) rotate(-5deg);
+}
+
+.about-practice-item h3 {
+  margin: 0;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: color 0.35s ease;
+}
+
+.about-practice-item > p {
+  color: var(--about-muted);
+  font-size: 13px;
+  line-height: 1.75;
+  transition: color 0.35s ease;
+}
+
+.about-practice-item:hover h3,
+.about-practice-item:hover > p {
+  color: var(--about-ivory);
+}
+
+.about-practice-bottom-line {
+  display: block;
+  width: 35px;
+  height: 1px;
+  margin-top: 23px;
+  background: var(--about-gold);
+  transition: width 0.4s ease;
+}
+
+.about-practice-item:hover .about-practice-bottom-line {
+  width: 75px;
+}
+
+
+/* =========================================
+   VISION AND MISSION
+========================================= */
+
+.about-vision-section {
+  padding: 105px 5%;
+  background: var(--about-ivory);
+}
+
+.about-vision-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.about-vision-heading {
+  margin-bottom: 38px;
+}
+
+.about-vision-heading .about-section-eyebrow {
+  justify-content: center;
+}
+
+.about-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-vision-card {
+  position: relative;
+  min-height: 340px;
+  padding: 37px;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 119, 0.4);
+  box-shadow: 0 15px 40px rgba(53, 30, 41, 0.045);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.about-vision-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 45px rgba(53, 30, 41, 0.1);
+}
+
+.about-mission-card {
+  background: var(--about-wine);
+  border-color: var(--about-wine);
+}
+
+.about-vision-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.about-vision-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: var(--about-gold);
+  background: rgba(198, 164, 119, 0.12);
+  border: 1px solid rgba(198, 164, 119, 0.5);
+}
+
+.about-vision-number {
+  color: #b18c62;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  opacity: 0.8;
+}
+
+.about-vision-label {
+  color: #a17e55;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.about-vision-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 12px 0;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 500;
+}
+
+.about-vision-card > p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 540px;
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-mission-card h2 {
+  color: var(--about-ivory);
+}
+
+.about-mission-card > p {
+  color: rgba(246, 240, 233, 0.7);
+}
+
+.about-vision-card-decoration {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -95px;
+  bottom: -110px;
+  border: 1px solid rgba(198, 164, 119, 0.25);
+  border-radius: 50%;
+  transition: transform 0.6s ease;
+}
+
+.about-vision-card:hover .about-vision-card-decoration {
+  transform: scale(1.6);
+}
+
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+.about-why-section {
+  padding: 105px 5%;
+  background: #fffdf9;
+}
+
+.about-why-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-why-heading {
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.about-why-heading h2 {
+  margin: 20px 0 0;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(35px, 4vw, 49px);
+  font-weight: 500;
+}
+
+.about-why-list {
+  border-top: 1px solid rgba(198, 164, 119, 0.4);
+}
+
+.about-why-item {
+  display: grid;
+  grid-template-columns: 75px 1fr 35px;
+  align-items: center;
+  gap: 25px;
+  padding: 26px 12px;
+  border-bottom: 1px solid rgba(198, 164, 119, 0.4);
+  transition:
+    padding 0.35s ease,
+    background 0.35s ease;
+}
+
+.about-why-item:hover {
+  padding-left: 23px;
+  padding-right: 23px;
+  background: rgba(198, 164, 119, 0.07);
+}
+
+.about-why-number {
+  color: #b18c62;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+}
+
+.about-why-content h3 {
+  margin: 0;
+  color: var(--about-wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.about-why-content p {
+  margin: 8px 0 0;
+  color: var(--about-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.about-why-arrow {
+  color: #a17e55;
+  transition: transform 0.35s ease;
+}
+
+.about-why-item:hover .about-why-arrow {
+  transform: translate(4px, -4px);
+}
+
+
+/* =========================================
+   COMMITMENT
+========================================= */
+
+.about-commitment-section {
+  position: relative;
+  padding: 100px 5%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(198, 164, 119, 0.14),
+      transparent 30%
+    ),
+    linear-gradient(125deg, #351e29, #642d3d);
+  text-align: center;
+}
+
+.about-commitment-container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-commitment-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: var(--about-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.about-commitment-eyebrow span {
+  width: 27px;
+  height: 1px;
+  background: var(--about-gold);
+}
+
+.about-commitment-container h2 {
+  margin: 24px 0;
+  color: #fffaf3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4.8vw, 57px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.about-commitment-container > p {
+  margin: 0 auto;
+  max-width: 790px;
+  color: rgba(246, 240, 233, 0.75);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.about-commitment-container > h3 {
+  margin: 25px auto 0;
+  max-width: 760px;
+  color: var(--about-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.about-commitment-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 35px;
+  padding: 15px 24px;
+  color: var(--about-wine);
+  background: var(--about-gold);
+  border: 1px solid var(--about-gold);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.about-commitment-button:hover {
+  color: var(--about-gold);
+  background: transparent;
+  transform: translateY(-4px);
+}
+
+.about-commitment-decoration {
+  position: absolute;
+  z-index: -1;
+  width: 450px;
+  height: 450px;
+  top: -280px;
+  right: -120px;
+  border: 1px solid rgba(198, 164, 119, 0.2);
+  border-radius: 50%;
+}
+
+.about-commitment-decoration::after {
+  content: "";
+  position: absolute;
+  inset: 35px;
+  border: 1px solid rgba(198, 164, 119, 0.15);
+  border-radius: 50%;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .about-premium-page {
+  --about-ivory: #211a20;
+  --about-wine: #f6f0e9;
+  --about-text: #d2c6c8;
+  --about-muted: #b5a8aa;
+  background: #211a20;
+  color: #f6f0e9;
+}
+
+html[data-theme="dark"] .about-story-section,
+html[data-theme="dark"] .about-vision-section {
+  background: #211a20;
+}
+
+html[data-theme="dark"] .main-page-about-title,
+html[data-theme="dark"] .about-practice-heading h2,
+html[data-theme="dark"] .about-vision-card h2,
+html[data-theme="dark"] .about-why-heading h2,
+html[data-theme="dark"] .about-why-content h3 {
+  color: #f6f0e9;
+}
+
+html[data-theme="dark"] .main-page-about-description p,
+html[data-theme="dark"] .about-vision-card > p,
+html[data-theme="dark"] .about-why-content p {
+  color: #c2b7ba;
+}
+
+html[data-theme="dark"] .about-story-section .main-page-about-secondary-image {
+  border-color: #211a20;
+}
+
+html[data-theme="dark"] .about-approach-section {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(198, 164, 119, 0.1),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #191319, #30202b);
+}
+
+html[data-theme="dark"] .about-practice-section,
+html[data-theme="dark"] .about-why-section {
+  background: #292129;
+}
+
+html[data-theme="dark"] .about-practice-grid {
+  background: rgba(198, 164, 119, 0.18);
+  border-color: rgba(198, 164, 119, 0.18);
+}
+
+html[data-theme="dark"] .about-practice-item {
+  background: #292129;
+}
+
+html[data-theme="dark"] .about-practice-item:hover {
+  background: #642d3d;
+}
+
+html[data-theme="dark"] .about-practice-item h3 {
+  color: #f6f0e9;
+}
+
+html[data-theme="dark"] .about-practice-item > p {
+  color: #bdb1b3;
+}
+
+html[data-theme="dark"] .about-practice-item:hover h3,
+html[data-theme="dark"] .about-practice-item:hover > p {
+  color: #f6f0e9;
+}
+
+html[data-theme="dark"] .about-vision-card {
+  background: #302730;
+  border-color: rgba(198, 164, 119, 0.25);
+}
+
+html[data-theme="dark"] .about-mission-card {
+  background: #642d3d;
+  border-color: #642d3d;
+}
+
+html[data-theme="dark"] .about-mission-card h2 {
+  color: #f6f0e9;
+}
+
+html[data-theme="dark"] .about-mission-card > p {
+  color: rgba(246, 240, 233, 0.75);
+}
+
+html[data-theme="dark"] .about-why-list,
+html[data-theme="dark"] .about-why-item {
+  border-color: rgba(198, 164, 119, 0.23);
+}
+
+html[data-theme="dark"] .about-why-item:hover {
+  background: rgba(198, 164, 119, 0.07);
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .about-story-section .main-page-about-container {
+    gap: 55px;
+  }
+
+  .main-page-approach-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: 520px;
+  }
+
+  .about-hero-container {
+    width: 88%;
+    padding: 85px 0;
+  }
+
+  .about-hero-seal {
+    width: 120px;
+    height: 120px;
+  }
+
+  .about-hero-seal svg {
+    width: 30px;
+  }
+
+  .about-story-section {
+    padding: 80px 6%;
+  }
+
+  .about-story-section .main-page-about-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .about-story-section .main-page-about-visual {
+    width: min(100%, 540px);
+    margin: 0 auto;
+  }
+
+  .about-story-section .main-page-about-content {
+    max-width: 100%;
+  }
+
+  .about-approach-section,
+  .about-practice-section,
+  .about-vision-section,
+  .about-why-section {
+    padding: 80px 6%;
+  }
+
+  .main-page-approach-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-vision-grid {
+    gap: 15px;
+  }
+
+  .about-vision-card {
+    padding: 27px;
+  }
+
+  .about-commitment-section {
+    padding: 80px 6%;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .about-hero {
+    min-height: auto;
+  }
+
+  .about-hero-container {
+    width: 88%;
+    padding: 85px 0 75px;
+  }
+
+  .about-hero-content {
+    max-width: 100%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -0.8px;
+  }
+
+  .about-hero-content > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .about-hero-seal {
+    display: none;
+  }
+
+  .about-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .about-story-section {
+    padding: 65px 6%;
+  }
+
+  .about-story-section .main-page-about-visual {
+    min-height: 370px;
+  }
+
+  .about-story-section .main-page-about-main-image {
+    width: 85%;
+    height: 310px;
+  }
+
+  .about-story-section .main-page-about-secondary-image {
+    width: 58%;
+    height: 170px;
+  }
+
+  .about-story-section .main-page-about-brand-seal {
+    left: -5px;
+    bottom: 30px;
+    width: 85px;
+    height: 85px;
+  }
+
+  .about-story-section .main-page-about-seal-inner svg {
+    width: 25px;
+  }
+
+  .about-story-section .main-page-about-title {
+    font-size: 34px;
+  }
+
+  .about-story-section .main-page-about-description p {
+    font-size: 13px;
+  }
+
+  .about-approach-section,
+  .about-practice-section,
+  .about-vision-section,
+  .about-why-section {
+    padding: 65px 6%;
+  }
+
+  .main-page-approach-heading {
+    margin-bottom: 35px;
+  }
+
+  .main-page-approach-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .main-page-approach-item {
+    min-height: 205px;
+    padding: 22px;
+  }
+
+  .main-page-approach-item .main-page-approach-description {
+    max-height: none;
+    opacity: 1;
+    margin-top: 10px;
+  }
+
+  .main-page-approach-item .main-page-approach-icon {
+    margin: 13px 0;
+  }
+
+  .main-page-approach-footer {
+    gap: 8px;
+  }
+
+  .main-page-approach-footer span {
+    width: 15px;
+  }
+
+  .main-page-approach-footer p {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .about-practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-practice-item {
+    min-height: 195px;
+    padding: 24px;
+  }
+
+  .about-vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-vision-card {
+    min-height: 300px;
+    padding: 26px;
+  }
+
+  .about-vision-card h2 {
+    font-size: 26px;
+  }
+
+  .about-why-item {
+    grid-template-columns: 45px 1fr 25px;
+    gap: 12px;
+    padding: 21px 5px;
+  }
+
+  .about-why-number {
+    font-size: 23px;
+  }
+
+  .about-why-content h3 {
+    font-size: 18px;
+  }
+
+  .about-why-content p {
+    font-size: 12px;
+  }
+
+  .about-commitment-section {
+    padding: 70px 6%;
+  }
+
+  .about-commitment-container h2 {
+    font-size: 35px;
+  }
+
+  .about-commitment-container > p {
+    font-size: 13px;
+  }
+
+  .about-commitment-container > h3 {
+    font-size: 17px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-premium-page *,
+  .about-premium-page *::before,
+  .about-premium-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .about-hero,
+  .about-story-section,
+  .about-approach-section,
+  .about-practice-section,
+  .about-vision-section,
+  .about-why-section,
+  .about-commitment-section {
+    opacity: 1;
+    transform: none;
+  }
+}
+

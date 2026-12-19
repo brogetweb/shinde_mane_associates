@@ -1,0 +1,615 @@
+
+/* =========================================
+   MANE, SHINDE & ASSOCIATES
+   PREMIUM LEGAL SERVICES CARDS
+   ROYAL BURGUNDY & CHAMPAGNE
+========================================= */
+
+.practice-section {
+  --burgundy: #642d3d;
+  --wine: #351e29;
+  --gold: #c6a477;
+  --ivory: #f6f0e9;
+  --charcoal: #29252a;
+  --muted: #777074;
+   --mpa-ivory: #f7f2eb;
+
+  position: relative;
+  overflow: hidden;
+  padding: 110px 0 120px;
+  background: var(--mpa-ivory);
+  color: var(--charcoal);
+}
+
+.practice-section::before {
+  content: "";
+  position: absolute;
+  top: -220px;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(198, 164, 119, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.practice-container {
+  width: min(1320px, calc(100% - 80px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.practice-heading {
+  max-width: 700px;
+  margin: 0 auto 58px;
+  text-align: center;
+}
+
+.practice-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--burgundy);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.practice-eyebrow span {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.practice-heading h2 {
+  margin: 19px 0 14px;
+  color: var(--wine);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 5vw, 62px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+
+.practice-heading h2 em {
+  color: var(--burgundy);
+  font-weight: 400;
+}
+
+.practice-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CARD GRID
+========================================= */
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 26px;
+}
+
+.practice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 365px;
+  padding: 43px 40px 34px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f5f4f3;
+  border-radius: 23px;
+  border-bottom: 6px solid var(--gold);
+
+  box-shadow: 0 8px 28px rgba(53, 30, 41, 0.035);
+
+  transition:
+    background 0.45s ease,
+    color 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.45s ease;
+}
+
+.practice-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(198, 164, 119, 0.16),
+      transparent 36%
+    ),
+    var(--wine);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.practice-card::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(198, 164, 119, 0.15);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+  pointer-events: none;
+}
+
+.practice-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 20px 45px rgba(53, 30, 41, 0.15);
+}
+
+.practice-card:hover::before {
+  opacity: 1;
+}
+
+.practice-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================================
+   CARD ICON
+========================================= */
+
+.practice-card-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 27px;
+
+  color: #a98551;
+  background: #fff;
+  border: 1px solid rgba(198, 164, 119, 0.12);
+  border-radius: 50%;
+
+  box-shadow: 0 5px 18px rgba(53, 30, 41, 0.035);
+
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s ease;
+}
+
+.practice-card:hover .practice-card-icon {
+  color: var(--wine);
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.practice-card-number {
+  position: absolute;
+  top: 40px;
+  right: 36px;
+  color: rgba(100, 45, 61, 0.2);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  transition: color 0.4s ease;
+}
+
+.practice-card h3 {
+  margin: 0 0 17px;
+  color: #18352f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: color 0.4s ease;
+}
+
+.practice-card p {
+  margin: 0 0 22px;
+  color: #777477;
+  font-size: 18px;
+  line-height: 1.8;
+  transition: color 0.4s ease;
+}
+
+.practice-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+
+  color: var(--wine);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+
+  transition:
+    color 0.35s ease,
+    gap 0.35s ease;
+}
+
+.practice-card-link svg {
+  transition: transform 0.35s ease;
+}
+
+.practice-card-link:hover {
+  gap: 17px;
+}
+
+.practice-card-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   HOVER CONTENT COLORS
+========================================= */
+
+.practice-card:hover .practice-card-number {
+  color: rgba(246, 240, 233, 0.38);
+}
+
+.practice-card:hover h3,
+.practice-card:hover .practice-card-link {
+  color: var(--ivory);
+}
+
+.practice-card:hover p {
+  color: rgba(246, 240, 233, 0.78);
+}
+
+.practice-card:hover .practice-card-link svg {
+  color: var(--gold);
+}
+
+/* =========================================
+   VIEW ALL
+========================================= */
+
+.practice-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(100, 45, 61, 0.13);
+}
+
+.practice-view-all span {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.practice-view-all p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.practice-view-link,
+.practice-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 54px;
+  padding: 0 25px;
+
+  color: #fff;
+  background: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.practice-view-link:hover,
+.practice-contact-link:hover {
+  color: var(--wine);
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   FULL PAGE CONTACT BANNER
+========================================= */
+
+.practice-end-note {
+  margin-top: 75px;
+  padding: 65px 35px;
+  text-align: center;
+  color: var(--ivory);
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(198, 164, 119, 0.17),
+      transparent 30%
+    ),
+    var(--wine);
+  border-bottom: 5px solid var(--gold);
+}
+
+.practice-end-note > span {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.practice-end-note h3 {
+  margin: 18px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+}
+
+.practice-end-note p {
+  max-width: 570px;
+  margin: 0 auto 25px;
+  color: rgba(246, 240, 233, 0.75);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.practice-contact-link {
+  color: var(--wine);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+.practice-card-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition-delay: var(--card-delay, 0ms);
+}
+
+.practice-card-reveal.practice-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   FULL PAGE SPACING
+========================================= */
+
+.practice-section-full {
+  padding-top: 135px;
+  padding-bottom: 120px;
+}
+
+.practice-section-full .practice-heading {
+  margin-bottom: 65px;
+}
+
+.practice-section-full .practice-card {
+  min-height: 390px;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .practice-section,
+.dark-theme .practice-section,
+body.dark .practice-section {
+  background: #351e29;
+}
+
+[data-theme="dark"] .practice-heading h2,
+.dark-theme .practice-heading h2,
+body.dark .practice-heading h2 {
+  color: #f6f0e9;
+}
+
+[data-theme="dark"] .practice-heading p,
+.dark-theme .practice-heading p,
+body.dark .practice-heading p {
+  color: #d8c9c5;
+}
+
+[data-theme="dark"] .practice-card,
+.dark-theme .practice-card,
+body.dark .practice-card {
+  background: #4a303a;
+}
+
+[data-theme="dark"] .practice-card::before,
+.dark-theme .practice-card::before,
+body.dark .practice-card::before {
+  background: var(--burgundy);
+}
+
+[data-theme="dark"] .practice-card h3,
+.dark-theme .practice-card h3,
+body.dark .practice-card h3 {
+  color: #f6f0e9;
+}
+
+[data-theme="dark"] .practice-card p,
+.dark-theme .practice-card p,
+body.dark .practice-card p {
+  color: #d8c9c5;
+}
+
+[data-theme="dark"] .practice-card-link,
+.dark-theme .practice-card-link,
+body.dark .practice-card-link {
+  color: #f6f0e9;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+  .practice-container {
+    width: calc(100% - 55px);
+  }
+
+  .practice-grid {
+    gap: 23px;
+  }
+
+  .practice-card {
+    padding: 35px 27px 30px;
+    min-height: 350px;
+  }
+
+  .practice-card h3 {
+    font-size: 22px;
+  }
+
+  .practice-card p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-section {
+    padding: 85px 0;
+  }
+
+  .practice-container {
+    width: calc(100% - 38px);
+  }
+
+  .practice-heading {
+    margin-bottom: 40px;
+  }
+
+  .practice-heading h2 {
+    font-size: clamp(39px, 8vw, 52px);
+  }
+
+  .practice-heading p {
+    font-size: 13px;
+  }
+
+  .practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .practice-card {
+    min-height: 350px;
+    padding: 29px 23px 26px;
+    border-radius: 18px;
+  }
+
+  .practice-card-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 22px;
+  }
+
+  .practice-card h3 {
+    font-size: 20px;
+  }
+
+  .practice-card p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .practice-view-all {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .practice-view-link {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .practice-container {
+    width: calc(100% - 32px);
+  }
+
+  .practice-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .practice-card {
+    min-height: 315px;
+    padding: 30px 27px 27px;
+  }
+
+  .practice-card h3 {
+    font-size: 23px;
+  }
+
+  .practice-card p {
+    font-size: 13px;
+  }
+
+  .practice-card-number {
+    top: 31px;
+    right: 27px;
+  }
+
+  .practice-end-note {
+    padding: 45px 22px;
+  }
+
+  .practice-contact-link {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-section *,
+  .practice-section *::before,
+  .practice-section *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .practice-card-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

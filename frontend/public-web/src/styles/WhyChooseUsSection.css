@@ -1,0 +1,572 @@
+
+/* =========================================
+   MANE, SHINDE & ASSOCIATES
+   OUR PHILOSOPHY
+   PREMIUM BURGUNDY & CHAMPAGNE
+========================================= */
+
+.philosophy-section,
+.philosophy-section * {
+  box-sizing: border-box;
+}
+
+.philosophy-section {
+  --philosophy-burgundy: #642d3d;
+  --philosophy-wine: #351e29;
+  --philosophy-gold: #c6a477;
+  --philosophy-ivory: #f6f0e9;
+  --philosophy-heading: #29252a;
+  --philosophy-text: #62565a;
+  --philosophy-surface: #ffffff;
+  --philosophy-line: rgba(100, 45, 61, 0.2);
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  padding: 80px 6%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 5% 10%,
+      rgba(198, 164, 119, 0.09),
+      transparent 30%
+    ),
+    var(--philosophy-ivory);
+}
+
+.philosophy-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(45px, 6vw, 90px);
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.philosophy-left {
+  min-width: 0;
+}
+
+.philosophy-intro {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.philosophy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: var(--philosophy-gold);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.philosophy-eyebrow-line {
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background: var(--philosophy-gold);
+}
+
+.philosophy-intro h2 {
+  margin: 0 0 20px;
+
+  color: var(--philosophy-heading);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4vw, 57px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.philosophy-intro > p {
+  max-width: 550px;
+  margin: 0;
+
+  color: var(--philosophy-text);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.philosophy-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 610px;
+  padding-bottom: 30px;
+}
+
+.philosophy-image-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 300px;
+
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e9ded2;
+}
+
+.philosophy-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.philosophy-image-wrap:hover
+.philosophy-image-frame img {
+  transform: scale(1.055);
+}
+
+.philosophy-image-decoration {
+  position: absolute;
+  z-index: 0;
+  top: 17px;
+  left: 17px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--philosophy-gold);
+  border-radius: 18px;
+  opacity: 0.7;
+  transition: transform 0.5s ease;
+}
+
+.philosophy-image-wrap:hover
+.philosophy-image-decoration {
+  transform: translate(6px, 6px);
+}
+
+/* Image caption */
+
+.philosophy-image-caption {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 420px);
+  min-height: 83px;
+  margin-top: -38px;
+  margin-left: auto;
+  padding: 16px 19px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: var(--philosophy-ivory);
+  background: var(--philosophy-burgundy);
+  border: 1px solid rgba(198, 164, 119, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(53, 30, 41, 0.16);
+}
+
+.philosophy-caption-icon {
+  flex-shrink: 0;
+  color: var(--philosophy-gold);
+}
+
+.philosophy-image-caption > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.philosophy-image-caption span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--philosophy-gold);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.philosophy-image-caption p {
+  margin: 0;
+  color: var(--philosophy-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.philosophy-caption-arrow {
+  flex-shrink: 0;
+  color: var(--philosophy-gold);
+  transition: transform 0.3s ease;
+}
+
+.philosophy-image-wrap:hover
+.philosophy-caption-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* =========================================
+   RIGHT TIMELINE
+========================================= */
+
+.philosophy-right {
+  min-width: 0;
+}
+
+.philosophy-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Timeline dotted line */
+
+.philosophy-timeline::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: 45px;
+  left: 27px;
+  width: 0;
+  border-left: 2px dashed var(--philosophy-gold);
+  opacity: 0.85;
+}
+
+.philosophy-point {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+
+  padding-bottom: 30px;
+}
+
+.philosophy-point:last-child {
+  padding-bottom: 0;
+}
+
+/* Number circle */
+
+.philosophy-marker {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--philosophy-ivory);
+  background: var(--philosophy-burgundy);
+  border: 1px solid rgba(198, 164, 119, 0.4);
+  border-radius: 50%;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  box-shadow: 0 5px 16px rgba(53, 30, 41, 0.12);
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.philosophy-point:hover .philosophy-marker {
+  color: var(--philosophy-wine);
+  background: var(--philosophy-gold);
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(198, 164, 119, 0.3);
+}
+
+/* Timeline content */
+
+.philosophy-point-content {
+  padding-top: 1px;
+}
+
+.philosophy-point-content h3 {
+  margin: 0 0 8px;
+
+  color: var(--philosophy-heading);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 2.1vw, 29px);
+  font-weight: 500;
+  line-height: 1.25;
+
+  transition: color 0.3s ease;
+}
+
+.philosophy-point:hover
+.philosophy-point-content h3 {
+  color: var(--philosophy-burgundy);
+}
+
+.philosophy-point-content p {
+  max-width: 470px;
+  margin: 0;
+
+  color: var(--philosophy-text);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+========================================= */
+
+.philosophy-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.philosophy-point.philosophy-reveal {
+  transition-delay: var(--philosophy-delay, 0ms);
+}
+
+.philosophy-reveal.philosophy-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .philosophy-section,
+.dark-theme .philosophy-section,
+body.dark .philosophy-section {
+  --philosophy-heading: #f6f0e9;
+  --philosophy-text: #d8c9c5;
+  --philosophy-surface: #4a303a;
+  --philosophy-line: rgba(198, 164, 119, 0.25);
+
+  background:
+    radial-gradient(
+      circle at 5% 10%,
+      rgba(198, 164, 119, 0.09),
+      transparent 30%
+    ),
+    #29252a;
+}
+
+[data-theme="dark"] .philosophy-marker,
+.dark-theme .philosophy-marker,
+body.dark .philosophy-marker {
+  background: #4a303a;
+}
+
+[data-theme="dark"] .philosophy-point:hover .philosophy-marker,
+.dark-theme .philosophy-point:hover .philosophy-marker,
+body.dark .philosophy-point:hover .philosophy-marker {
+  color: #351e29;
+  background: #c6a477;
+}
+
+[data-theme="dark"] .philosophy-point:hover
+.philosophy-point-content h3,
+.dark-theme .philosophy-point:hover
+.philosophy-point-content h3,
+body.dark .philosophy-point:hover
+.philosophy-point-content h3 {
+  color: #c6a477;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+  .philosophy-section {
+    padding: 75px 5%;
+  }
+
+  .philosophy-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 35px;
+  }
+
+  .philosophy-intro h2 {
+    font-size: clamp(33px, 4vw, 43px);
+  }
+
+  .philosophy-image-frame {
+    height: 260px;
+  }
+
+  .philosophy-point {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 17px;
+    padding-bottom: 27px;
+  }
+
+  .philosophy-marker {
+    width: 48px;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .philosophy-timeline::before {
+    left: 23px;
+  }
+
+  .philosophy-point-content h3 {
+    font-size: 22px;
+  }
+
+  .philosophy-point-content p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .philosophy-section {
+    padding: 65px 22px;
+  }
+
+  .philosophy-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .philosophy-intro {
+    margin-bottom: 27px;
+  }
+
+  .philosophy-intro h2 {
+    max-width: 560px;
+    font-size: clamp(34px, 8vw, 43px);
+    line-height: 1.16;
+  }
+
+  .philosophy-intro > p {
+    font-size: 14px;
+  }
+
+  .philosophy-image-wrap {
+    max-width: 100%;
+  }
+
+  .philosophy-image-frame {
+    height: clamp(210px, 58vw, 330px);
+  }
+
+  .philosophy-image-caption {
+    width: min(94%, 400px);
+    padding: 13px 15px;
+  }
+
+  .philosophy-right {
+    padding-top: 5px;
+  }
+
+  .philosophy-timeline::before {
+    left: 22px;
+  }
+
+  .philosophy-point {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .philosophy-marker {
+    width: 46px;
+    height: 46px;
+    font-size: 15px;
+  }
+
+  .philosophy-point-content h3 {
+    font-size: 24px;
+  }
+
+  .philosophy-point-content p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .philosophy-section {
+    padding: 55px 16px;
+  }
+
+  .philosophy-intro h2 {
+    font-size: 32px;
+  }
+
+  .philosophy-eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .philosophy-point {
+    gap: 13px;
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .philosophy-marker {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .philosophy-timeline::before {
+    left: 20px;
+  }
+
+  .philosophy-point-content h3 {
+    font-size: 21px;
+  }
+
+  .philosophy-image-caption p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .philosophy-image-frame img,
+  .philosophy-image-decoration,
+  .philosophy-marker,
+  .philosophy-caption-arrow {
+    transition: none;
+  }
+}

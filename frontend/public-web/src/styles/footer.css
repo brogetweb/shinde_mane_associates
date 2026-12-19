@@ -1,0 +1,723 @@
+
+/* =========================================
+   MANE, SHINDE & ASSOCIATES
+   PREMIUM RESPONSIVE FOOTER
+   ROYAL BURGUNDY & CHAMPAGNE
+========================================= */
+
+.msa-footer {
+  --footer-burgundy: #642d3d;
+  --footer-wine: #351e29;
+  --footer-gold: #c6a477;
+  --footer-ivory: #f6f0e9;
+  --footer-text: #d8c9c5;
+  --footer-muted: #b9a9a8;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--footer-wine);
+  color: var(--footer-text);
+  font-family: inherit;
+}
+
+/* =========================================
+   NEWSLETTER
+========================================= */
+
+.msa-newsletter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 48px 6%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(100, 45, 61, 0.98),
+      rgba(53, 30, 41, 0.94)
+    ),
+    url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85")
+      center 45% / cover no-repeat;
+}
+
+.msa-newsletter::before,
+.msa-newsletter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(198, 164, 119, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.msa-newsletter::before {
+  width: 280px;
+  height: 280px;
+  top: -190px;
+  left: -80px;
+}
+
+.msa-newsletter::after {
+  width: 220px;
+  height: 220px;
+  right: -100px;
+  bottom: -160px;
+}
+
+.msa-newsletter-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 0.9fr);
+  align-items: center;
+  gap: 55px;
+}
+
+.msa-footer-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--footer-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+}
+
+.msa-newsletter-content h2 {
+  max-width: 600px;
+  margin: 0;
+  color: var(--footer-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.msa-newsletter-content p {
+  margin: 12px 0 0;
+  color: rgba(246, 240, 233, 0.76);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.msa-newsletter-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 5px;
+  border: 1px solid rgba(246, 240, 233, 0.35);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.msa-newsletter-form:focus-within {
+  border-color: var(--footer-gold);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.msa-newsletter-form input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0 18px;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.msa-newsletter-form input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.msa-newsletter-form button {
+  flex-shrink: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 22px;
+  border: 1px solid var(--footer-gold);
+  border-radius: 50px;
+  color: var(--footer-wine);
+  background: var(--footer-gold);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.msa-newsletter-form button:hover {
+  color: var(--footer-ivory);
+  background: var(--footer-burgundy);
+  transform: translateY(-2px);
+}
+
+.msa-newsletter-form button svg {
+  transition: transform 0.3s ease;
+}
+
+.msa-newsletter-form button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.msa-newsletter-message {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 18px;
+  color: var(--footer-gold);
+  font-size: 12px;
+}
+
+/* =========================================
+   MAIN FOOTER
+========================================= */
+
+.msa-footer-main {
+  padding: 76px 6% 72px;
+  background: var(--footer-wine);
+}
+
+.msa-footer-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.72fr 0.9fr 1.55fr 1.1fr;
+  gap: 38px;
+  align-items: start;
+}
+
+/* Footer columns */
+
+.msa-footer-column,
+.msa-footer-brand,
+.msa-footer-contact {
+  min-width: 0;
+}
+
+.msa-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.msa-footer-column h3,
+.msa-contact-item h3 {
+  margin: 0 0 5px;
+  color: var(--footer-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.msa-footer-column a {
+  position: relative;
+  display: inline-block;
+  color: var(--footer-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.msa-footer-column a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--footer-gold);
+  transition: width 0.3s ease;
+}
+
+.msa-footer-column a:hover {
+  color: var(--footer-gold);
+  transform: translateX(4px);
+}
+
+.msa-footer-column a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   BRAND AREA
+========================================= */
+
+.msa-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 28px;
+  border-left: 1px solid rgba(198, 164, 119, 0.2);
+  border-right: 1px solid rgba(198, 164, 119, 0.2);
+}
+
+.msa-footer-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--footer-ivory);
+  text-decoration: none;
+}
+
+.msa-footer-logo-icon {
+  width: 57px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--footer-gold);
+  border: 1px solid rgba(198, 164, 119, 0.45);
+  border-radius: 50%;
+  transition:
+    transform 0.5s ease,
+    background 0.5s ease,
+    color 0.5s ease;
+}
+
+.msa-footer-logo:hover .msa-footer-logo-icon {
+  color: var(--footer-wine);
+  background: var(--footer-gold);
+  transform: rotateY(180deg);
+}
+
+.msa-footer-logo-name {
+  display: flex;
+  flex-direction: column;
+  color: var(--footer-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  letter-spacing: 1.3px;
+  line-height: 1.2;
+}
+
+.msa-footer-logo-name small {
+  margin-top: 4px;
+  color: var(--footer-gold);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.msa-footer-brand-tagline {
+  margin-top: 10px;
+  color: var(--footer-gold);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.msa-footer-brand > p {
+  max-width: 340px;
+  margin: 20px 0;
+  color: var(--footer-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.msa-footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.msa-footer-socials a {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--footer-gold);
+  background: rgba(198, 164, 119, 0.1);
+  border: 1px solid rgba(198, 164, 119, 0.2);
+  border-radius: 50%;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.msa-footer-socials a svg {
+  width: 17px;
+  height: 17px;
+}
+
+.msa-footer-socials a:hover {
+  color: var(--footer-wine);
+  background: var(--footer-gold);
+  border-color: var(--footer-gold);
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+.msa-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.msa-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.msa-contact-icon {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--footer-gold);
+  background: rgba(198, 164, 119, 0.1);
+  border: 1px solid rgba(198, 164, 119, 0.15);
+  border-radius: 50%;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.msa-contact-item:hover .msa-contact-icon {
+  color: var(--footer-wine);
+  background: var(--footer-gold);
+  transform: translateY(-3px);
+}
+
+.msa-contact-item h3 {
+  margin: 1px 0 5px;
+  font-size: 16px;
+}
+
+.msa-contact-item p,
+.msa-contact-item a {
+  display: block;
+  margin: 0;
+  color: var(--footer-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.msa-contact-item a:hover {
+  color: var(--footer-gold);
+}
+
+/* =========================================
+   COPYRIGHT BAR
+========================================= */
+
+.msa-footer-bottom {
+  padding: 19px 6%;
+  background: var(--footer-burgundy);
+  border-top: 1px solid rgba(198, 164, 119, 0.2);
+}
+
+.msa-footer-bottom-inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.msa-footer-bottom p {
+  margin: 0;
+  color: rgba(246, 240, 233, 0.85);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.msa-footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.msa-footer-legal-links a {
+  color: rgba(246, 240, 233, 0.75);
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.msa-footer-legal-links a:hover {
+  color: var(--footer-gold);
+}
+
+.msa-footer-legal-links span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--footer-gold);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] .msa-footer,
+.light-theme .msa-footer,
+body.light .msa-footer {
+  --footer-wine: #351e29;
+  --footer-burgundy: #642d3d;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+[data-theme="dark"] .msa-footer,
+.dark-theme .msa-footer,
+body.dark .msa-footer {
+  --footer-wine: #241720;
+  --footer-burgundy: #321d29;
+  --footer-gold: #d1ad7e;
+  --footer-muted: #c1b2b4;
+  --footer-text: #e4d8d5;
+}
+
+[data-theme="dark"] .msa-newsletter,
+.dark-theme .msa-newsletter,
+body.dark .msa-newsletter {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(36, 23, 32, 0.98),
+      rgba(50, 29, 41, 0.94)
+    ),
+    url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85")
+      center 45% / cover no-repeat;
+}
+
+/* =========================================
+   LARGE TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+  .msa-footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 45px;
+    row-gap: 48px;
+  }
+
+  .msa-footer-brand {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 20px 0 0;
+    border-left: 0;
+    border-right: 1px solid rgba(198, 164, 119, 0.2);
+  }
+
+  .msa-footer-contact {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .msa-footer-main {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+/* =========================================
+   TABLETS AND SMALL LAPTOPS
+========================================= */
+
+@media (max-width: 768px) {
+  .msa-newsletter {
+    padding: 42px 5%;
+  }
+
+  .msa-newsletter-inner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .msa-newsletter-content {
+    text-align: center;
+  }
+
+  .msa-newsletter-content h2 {
+    margin: 0 auto;
+  }
+
+  .msa-newsletter-content p {
+    max-width: 500px;
+    margin: 12px auto 0;
+  }
+
+  .msa-newsletter-form {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .msa-footer-main {
+    padding: 52px 6%;
+  }
+
+  .msa-footer-container {
+    column-gap: 28px;
+    row-gap: 42px;
+  }
+
+  .msa-footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+  .msa-newsletter {
+    padding: 38px 20px 48px;
+  }
+
+  .msa-newsletter-content h2 {
+    font-size: 28px;
+  }
+
+  .msa-newsletter-content p {
+    font-size: 12px;
+  }
+
+  .msa-newsletter-form {
+    min-height: 50px;
+  }
+
+  .msa-newsletter-form input {
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .msa-newsletter-form button {
+    min-height: 40px;
+    gap: 5px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+
+  .msa-footer-main {
+    padding: 45px 23px;
+  }
+
+  .msa-footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 20px;
+  }
+
+  .msa-footer-column h3 {
+    font-size: 17px;
+  }
+
+  .msa-footer-column a {
+    font-size: 12px;
+  }
+
+  .msa-footer-brand {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 28px 0;
+    border-top: 1px solid rgba(198, 164, 119, 0.2);
+    border-bottom: 1px solid rgba(198, 164, 119, 0.2);
+    border-right: 0;
+  }
+
+  .msa-footer-contact {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    gap: 19px;
+  }
+
+  .msa-contact-item h3 {
+    font-size: 15px;
+  }
+
+  .msa-contact-item p,
+  .msa-contact-item a {
+    font-size: 12px;
+  }
+
+  .msa-footer-bottom {
+    padding: 19px 15px;
+  }
+
+  .msa-footer-bottom p {
+    font-size: 11px;
+  }
+
+  .msa-footer-legal-links a {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .msa-footer-container {
+    column-gap: 13px;
+  }
+
+  .msa-newsletter-content h2 {
+    font-size: 25px;
+  }
+
+  .msa-newsletter-form button {
+    padding: 0 10px;
+  }
+
+  .msa-footer-column a {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .msa-footer *,
+  .msa-footer *::before,
+  .msa-footer *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

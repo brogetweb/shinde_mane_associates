@@ -1,0 +1,517 @@
+
+/* =========================================
+   MANE, SHINDE & ASSOCIATES
+   DISCLAIMER POPUP
+   ROYAL BURGUNDY & CHAMPAGNE
+========================================= */
+
+.disclaimer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: rgba(25, 15, 20, 0.76);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  animation: disclaimer-overlay-in 0.45s ease both;
+}
+
+/* =========================================
+   MAIN MODAL
+========================================= */
+
+.disclaimer-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+
+  padding: 35px 55px 30px;
+
+  overflow-y: auto;
+
+  background: #faf7f2;
+  border: 1px solid rgba(198, 164, 119, 0.7);
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 7px rgba(198, 164, 119, 0.07);
+
+  animation: disclaimer-modal-in 0.65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* INNER BORDER */
+
+.disclaimer-modal::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+
+  border: 1px solid rgba(198, 164, 119, 0.35);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   TOP DECORATION
+========================================= */
+
+.disclaimer-top-decoration {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-bottom: 15px;
+}
+
+.disclaimer-decoration-line {
+  width: 75px;
+  height: 1px;
+
+  background: #c6a477;
+}
+
+.disclaimer-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid #c6a477;
+  border-radius: 50%;
+
+  color: #c6a477;
+}
+
+/* =========================================
+   FIRM NAME
+========================================= */
+
+.disclaimer-firm-name {
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+
+  color: #642d3d;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.disclaimer-subtitle {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  margin-top: 8px;
+
+  text-align: center;
+
+  color: #a58a6b;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.disclaimer-heading {
+  position: relative;
+  z-index: 1;
+
+  margin: 25px 0 23px;
+  text-align: center;
+}
+
+.disclaimer-small-label {
+  color: #b18d60;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.disclaimer-heading h2 {
+  margin: 8px 0 13px;
+
+  color: #351e29;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.disclaimer-heading-line {
+  display: block;
+
+  width: 65px;
+  height: 2px;
+
+  margin: 0 auto;
+
+  background: #c6a477;
+}
+
+/* =========================================
+   DISCLAIMER CONTENT
+========================================= */
+
+.disclaimer-content {
+  position: relative;
+  z-index: 1;
+
+  max-height: 330px;
+  padding: 0 8px;
+
+  overflow-y: auto;
+}
+
+.disclaimer-intro {
+  margin: 0 0 18px;
+
+  color: #51474a;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+/* LIST */
+
+.disclaimer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.disclaimer-list li {
+  position: relative;
+
+  padding-left: 23px;
+
+  color: #655b5d;
+
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.disclaimer-list li::before {
+  content: "";
+
+  position: absolute;
+  top: 9px;
+  left: 2px;
+
+  width: 7px;
+  height: 7px;
+
+  border: 1px solid #c6a477;
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.disclaimer-footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  margin-top: 25px;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(198, 164, 119, 0.3);
+}
+
+/* PRIVACY NOTE */
+
+.disclaimer-privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-bottom: 20px;
+
+  color: #8a7778;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+.disclaimer-privacy-note svg {
+  flex-shrink: 0;
+  color: #c6a477;
+}
+
+/* =========================================
+   PROCEED BUTTON
+========================================= */
+
+.disclaimer-proceed-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  min-width: 235px;
+  min-height: 56px;
+
+  padding: 7px 8px 7px 25px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: #c6a477;
+  color: #ffffff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.disclaimer-proceed-button:hover {
+  background: #642d3d;
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(100, 45, 61, 0.2);
+}
+
+.disclaimer-button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #351e29;
+  color: #ffffff;
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.disclaimer-proceed-button:hover .disclaimer-button-icon {
+  transform: rotate(45deg);
+  background: #24151d;
+}
+
+/* BRAND LINK */
+
+.disclaimer-home-link {
+  margin-top: 16px;
+
+  color: #642d3d;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+  letter-spacing: 0.5px;
+
+  transition: color 0.3s ease;
+}
+
+.disclaimer-home-link:hover {
+  color: #c6a477;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes disclaimer-overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes disclaimer-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .disclaimer-modal {
+    max-width: 650px;
+    padding: 32px 35px 27px;
+  }
+
+  .disclaimer-content {
+    max-height: 350px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .disclaimer-overlay {
+    padding: 12px;
+  }
+
+ .disclaimer-modal {
+    max-height: 92vh;
+    padding: 27px 23px 23px;
+  }
+
+  .disclaimer-content {
+    max-height: none;
+    padding: 0 5px 10px;
+  }
+
+  .disclaimer-footer {
+    margin-top: 12px;
+    padding-top: 13px;
+  }
+
+  .disclaimer-final-note {
+    font-size: 12px;
+  }
+  .disclaimer-modal::before {
+    inset: 7px;
+  }
+
+  .disclaimer-top-decoration {
+    gap: 12px;
+  }
+
+  .disclaimer-decoration-line {
+    width: 45px;
+  }
+
+  .disclaimer-emblem {
+    width: 45px;
+    height: 45px;
+  }
+
+  .disclaimer-firm-name {
+    font-size: 13px;
+    letter-spacing: 1.3px;
+  }
+
+  .disclaimer-subtitle {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .disclaimer-heading {
+    margin: 22px 0 18px;
+  }
+
+  .disclaimer-heading h2 {
+    font-size: 29px;
+  }
+
+  .disclaimer-content {
+    max-height: 42vh;
+    padding: 0 3px;
+  }
+
+  .disclaimer-intro {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .disclaimer-list {
+    gap: 11px;
+  }
+
+  .disclaimer-list li {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .disclaimer-footer {
+    margin-top: 20px;
+    padding-top: 17px;
+  }
+
+  .disclaimer-privacy-note {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .disclaimer-proceed-button {
+    width: 100%;
+    max-width: 260px;
+    min-width: unset;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .disclaimer-overlay,
+  .disclaimer-modal {
+    animation: none;
+  }
+
+  .disclaimer-proceed-button,
+  .disclaimer-button-icon {
+    transition: none;
+  }
+}

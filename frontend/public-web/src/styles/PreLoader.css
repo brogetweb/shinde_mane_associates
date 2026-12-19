@@ -1,0 +1,533 @@
+
+/* =========================================
+   MANE, SHINDE & ASSOCIATES
+   PREMIUM ANIMATED PRELOADER
+========================================= */
+
+.msa-preloader,
+.msa-preloader * {
+  box-sizing: border-box;
+}
+
+.msa-preloader {
+  --loader-burgundy: #642d3d;
+  --loader-wine: #351e29;
+  --loader-gold: #c6a477;
+  --loader-ivory: #f6f0e9;
+
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  color: var(--loader-ivory);
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(198, 164, 119, 0.12),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #351e29 0%,
+      #492432 48%,
+      #351e29 100%
+    );
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 0.75s ease,
+    visibility 0.75s ease;
+}
+
+/* Background glow */
+
+.msa-preloader::before,
+.msa-preloader::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 430px;
+  height: 430px;
+
+  border: 1px solid rgba(198, 164, 119, 0.12);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.msa-preloader::before {
+  top: -260px;
+  left: -170px;
+  animation: msaLoaderFloat 9s ease-in-out infinite;
+}
+
+.msa-preloader::after {
+  right: -180px;
+  bottom: -270px;
+  animation: msaLoaderFloat 11s ease-in-out infinite reverse;
+}
+
+.msa-preloader-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.msa-preloader-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(90%, 440px);
+  padding: 30px 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  animation: msaLoaderContentIn 1s ease both;
+}
+
+/* =========================================
+   ANIMATED EMBLEM
+========================================= */
+
+.msa-loader-emblem {
+  position: relative;
+
+  width: 130px;
+  height: 130px;
+  margin-bottom: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msa-loader-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(198, 164, 119, 0.5);
+  border-radius: 50%;
+}
+
+.msa-loader-ring-one {
+  border-top-color: var(--loader-gold);
+  border-right-color: transparent;
+  animation: msaLoaderRotate 4s linear infinite;
+}
+
+.msa-loader-ring-two {
+  inset: 9px;
+
+  border-bottom-color: var(--loader-ivory);
+  border-left-color: transparent;
+
+  animation: msaLoaderRotateReverse 5s linear infinite;
+}
+
+.msa-loader-logo {
+  position: relative;
+
+  width: 88px;
+  height: 88px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  color: var(--loader-gold);
+
+  border: 1px solid rgba(198, 164, 119, 0.55);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow:
+    0 0 25px rgba(198, 164, 119, 0.12),
+    inset 0 0 20px rgba(198, 164, 119, 0.06);
+
+  animation: msaLoaderPulse 2.5s ease-in-out infinite;
+}
+
+.msa-loader-logo svg {
+  width: 31px;
+  height: 31px;
+}
+
+.msa-loader-logo span {
+  color: var(--loader-ivory);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.msa-loader-orbit-dot {
+  position: absolute;
+  top: 11px;
+  right: 14px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: var(--loader-gold);
+  box-shadow: 0 0 12px var(--loader-gold);
+
+  animation: msaLoaderDot 2s ease-in-out infinite;
+}
+
+/* =========================================
+   BRAND NAME
+========================================= */
+
+.msa-loader-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.msa-loader-brand h1,
+.msa-loader-brand h2 {
+  margin: 0;
+
+  color: var(--loader-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.msa-loader-brand h1 {
+  font-size: clamp(27px, 5vw, 37px);
+  letter-spacing: 3px;
+}
+
+.msa-loader-ampersand {
+  margin: 4px 0;
+
+  color: var(--loader-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.msa-loader-brand h2 {
+  font-size: clamp(20px, 4vw, 27px);
+  letter-spacing: 7px;
+}
+
+/* Subtitle */
+
+.msa-loader-subtitle {
+  margin: 17px 0 0;
+
+  color: rgba(246, 240, 233, 0.7);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.msa-loader-divider {
+  width: 170px;
+  margin: 27px 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.msa-loader-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--loader-gold)
+  );
+}
+
+.msa-loader-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.msa-loader-divider i {
+  width: 7px;
+  height: 7px;
+
+  display: block;
+
+  border: 1px solid var(--loader-gold);
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   LOADING MESSAGE
+========================================= */
+
+.msa-loader-message {
+  margin: 0 0 17px;
+
+  color: rgba(246, 240, 233, 0.85);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.msa-loader-dots i {
+  color: var(--loader-gold);
+  font-style: normal;
+  animation: msaLoaderDots 1.2s infinite;
+}
+
+.msa-loader-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.msa-loader-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* =========================================
+   PROGRESS LINE
+========================================= */
+
+.msa-loader-progress {
+  position: relative;
+
+  width: min(230px, 75%);
+  height: 2px;
+
+  overflow: hidden;
+  background: rgba(246, 240, 233, 0.2);
+  border-radius: 20px;
+}
+
+.msa-loader-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+
+  width: 35%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--loader-gold),
+    var(--loader-ivory)
+  );
+
+  box-shadow: 0 0 12px rgba(198, 164, 119, 0.7);
+
+  animation: msaLoaderProgress 1.6s ease-in-out infinite;
+}
+
+.msa-loader-footer {
+  margin-top: 24px;
+
+  color: rgba(246, 240, 233, 0.48);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   CORNER DECORATION
+========================================= */
+
+.msa-loader-corner {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+
+  border-color: rgba(198, 164, 119, 0.35);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.msa-loader-corner-left {
+  top: 25px;
+  left: 25px;
+
+  border-width: 1px 0 0 1px;
+}
+
+.msa-loader-corner-right {
+  right: 25px;
+  bottom: 25px;
+
+  border-width: 0 1px 1px 0;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes msaLoaderRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes msaLoaderRotateReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes msaLoaderPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(198, 164, 119, 0.1);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px rgba(198, 164, 119, 0.24);
+  }
+}
+
+@keyframes msaLoaderDot {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+@keyframes msaLoaderDots {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes msaLoaderProgress {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes msaLoaderContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msaLoaderFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(20px, -15px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .msa-preloader-content {
+    width: 92%;
+  }
+
+  .msa-loader-emblem {
+    width: 115px;
+    height: 115px;
+    margin-bottom: 28px;
+  }
+
+  .msa-loader-logo {
+    width: 79px;
+    height: 79px;
+  }
+
+  .msa-loader-brand h1 {
+    letter-spacing: 2px;
+  }
+
+  .msa-loader-brand h2 {
+    letter-spacing: 5px;
+  }
+
+  .msa-loader-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .msa-loader-corner {
+    width: 42px;
+    height: 42px;
+  }
+
+  .msa-loader-corner-left {
+    top: 14px;
+    left: 14px;
+  }
+
+  .msa-loader-corner-right {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .msa-preloader *,
+  .msa-preloader::before,
+  .msa-preloader::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

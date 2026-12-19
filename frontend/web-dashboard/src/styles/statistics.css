@@ -1,0 +1,604 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =========================================
+   STATISTICS DASHBOARD
+========================================= */
+
+.statistics-page {
+  width: calc(100% + 70px);
+  margin-left: -35px;
+  min-width: 0;
+  padding: 0 0 15px;
+  color: #263248;
+  box-sizing: border-box;
+}
+
+.statistics-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.statistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 14px;
+}
+
+.statistics-eyebrow {
+  color: #a17c50;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.statistics-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 600;
+  margin: 3px 0;
+  color: #23324c;
+}
+
+.statistics-header p {
+  color: #7c8491;
+  font-size: 11px;
+  margin: 0;
+}
+
+.statistics-refresh {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  background: #23324c;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.statistics-refresh:hover {
+  background: #b99360;
+}
+
+.statistics-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.statistics-error {
+  padding: 9px 12px;
+  margin: 0 20px 12px;
+  background: #fff1f0;
+  border: 1px solid #f2c5c1;
+  color: #b42318;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.statistics-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 20px;
+  margin-bottom: 12px;
+}
+
+.statistics-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e9e7e2;
+  border-radius: 7px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.statistics-card-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1eee8;
+  color: #a17c50;
+  border-radius: 6px;
+}
+
+.statistics-card-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.statistics-card span {
+  color: #7c8491;
+  font-size: 10px;
+}
+
+.statistics-card h3 {
+  font-size: 20px;
+  color: #23324c;
+  margin: 3px 0;
+  font-weight: 700;
+}
+
+.statistics-card p {
+  color: #999;
+  font-size: 9px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* =========================================
+   ENQUIRY STATUS SUMMARY
+========================================= */
+
+.statistics-status-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 20px;
+  margin-bottom: 12px;
+}
+
+.statistics-status-row > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 13px;
+  border: 1px solid #e9e7e2;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.statistics-status-row span {
+  color: #7c8491;
+  font-size: 11px;
+}
+
+.statistics-status-row strong {
+  font-size: 16px;
+  color: #23324c;
+}
+
+/* =========================================
+   ANALYTICS PANELS
+========================================= */
+
+.statistics-panel {
+  background: #fff;
+  border: 1px solid #e9e7e2;
+  border-radius: 7px;
+  padding: 14px;
+  margin: 0 20px 12px;
+  min-width: 0;
+}
+
+.statistics-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.statistics-panel-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #23324c;
+  font-size: 13px;
+  margin: 0 0 3px;
+}
+
+.statistics-panel-heading h3 svg {
+  width: 16px;
+  height: 16px;
+  color: #a17c50;
+}
+
+.statistics-panel-heading p {
+  color: #89909b;
+  font-size: 10px;
+  margin: 0;
+}
+
+.statistics-panel-heading select {
+  padding: 7px 10px;
+  border: 1px solid #dedbd5;
+  background: #fff;
+  border-radius: 5px;
+  color: #374151;
+  outline: none;
+  font-size: 11px;
+}
+
+/* =========================================
+   TRAFFIC CHART
+========================================= */
+
+.statistics-chart {
+  width: 100%;
+  min-height: 150px;
+}
+
+.traffic-chart {
+  height: 150px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 7px;
+  border-bottom: 1px solid #e9e7e2;
+}
+
+.traffic-bar-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.traffic-value {
+  font-size: 9px;
+  color: #6c7480;
+  margin-bottom: 4px;
+}
+
+.traffic-bar-track {
+  height: 100px;
+  width: 100%;
+  max-width: 35px;
+  display: flex;
+  align-items: flex-end;
+  background: #f6f4ef;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+
+.traffic-bar {
+  width: 100%;
+  background: #b99360;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+
+.traffic-date {
+  color: #89909b;
+  font-size: 9px;
+  margin-top: 6px;
+}
+
+.traffic-period-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 9px;
+  margin-top: 9px;
+  border-top: 1px solid #eeeae4;
+}
+
+.traffic-period-total span {
+  color: #7c8491;
+  font-size: 10px;
+}
+
+.traffic-period-total strong {
+  color: #23324c;
+  font-size: 15px;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.statistics-empty {
+  padding: 18px 15px;
+  text-align: center;
+  color: #9299a3;
+  font-size: 11px;
+}
+
+/* =========================================
+   POPULAR PAGES
+========================================= */
+
+.popular-pages-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.popular-page-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 3px;
+  border-bottom: 1px solid #f0eee9;
+}
+
+.popular-page-rank {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1eee8;
+  border-radius: 5px;
+  color: #a17c50;
+  font-size: 10px;
+}
+
+.popular-page-name {
+  flex: 1;
+  color: #374151;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.popular-page-row strong {
+  color: #23324c;
+  font-size: 11px;
+}
+
+/* =========================================
+   ENQUIRY TABLE HEADING
+========================================= */
+
+.enquiry-total {
+  background: #f1eee8;
+  color: #a17c50;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FULL-WIDTH ENQUIRIES TABLE
+========================================= */
+
+.enquiries-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid #e9e7e2;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.statistics-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: auto;
+}
+
+.statistics-table th {
+  background: #f8f7f4;
+  padding: 10px 11px;
+  color: #697386;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.statistics-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #efede8;
+  color: #4b5563;
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+.statistics-table tbody tr:hover {
+  background: #fcfbf8;
+}
+
+.statistics-table td strong {
+  color: #263248;
+  font-size: 11px;
+}
+
+.statistics-table td small {
+  display: block;
+  margin-top: 3px;
+  color: #9299a3;
+  font-size: 9px;
+}
+
+.enquiry-message-cell {
+  max-width: 200px;
+  min-width: 130px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ENQUIRY STATUS
+========================================= */
+
+.enquiry-status {
+  padding: 5px 7px;
+  border: 1px solid #e9e7e2;
+  border-radius: 5px;
+  font-size: 9px;
+  cursor: pointer;
+  outline: none;
+}
+
+.status-new {
+  background: #fff5e7;
+  color: #a66b20;
+}
+
+.status-contacted {
+  background: #eef4ff;
+  color: #315c9b;
+}
+
+.status-resolved {
+  background: #eaf7ef;
+  color: #277447;
+}
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.enquiry-delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: #fff1f0;
+  color: #c13c32;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.enquiry-delete-button:hover {
+  background: #ffe1de;
+}
+
+.enquiry-delete-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* =========================================
+   EMPTY TABLE
+========================================= */
+
+.table-empty {
+  padding: 18px !important;
+  text-align: center;
+  color: #9299a3 !important;
+  font-size: 11px !important;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .statistics-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .statistics-page {
+    width: calc(100% + 26px);
+    margin-left: -13px;
+  }
+
+  .statistics-header,
+  .statistics-cards,
+  .statistics-status-row {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .statistics-panel {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+
+  .statistics-header h2 {
+    font-size: 19px;
+  }
+
+  .statistics-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistics-status-row {
+    gap: 7px;
+  }
+
+  .statistics-status-row > div {
+    padding: 9px;
+  }
+
+  .statistics-table {
+    min-width: 950px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: SMALL MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .statistics-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statistics-header h2 {
+    font-size: 19px;
+  }
+
+  .statistics-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistics-status-row {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-panel {
+    padding: 12px;
+  }
+
+  .statistics-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .traffic-chart {
+    gap: 5px;
+  }
+
+  .traffic-date {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .statistics-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-status-row {
+    grid-template-columns: 1fr;
+  }
+}

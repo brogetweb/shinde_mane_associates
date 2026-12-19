@@ -1,0 +1,245 @@
+/* ==========================================================================
+   PANEL ADVOCATES — CARDLESS CONTINUOUS LOGO STRIP
+   Open layout: Floating logo · Name below · Thin gold hairline dividers
+========================================================================== */
+
+.panel-advocates-section,
+.panel-advocates-section * {
+  box-sizing: border-box;
+}
+
+.panel-advocates-section {
+  --fl-burgundy: #642d3d;
+  --fl-wine: #351e29;
+  --fl-gold: #c6a477;
+  --fl-gold-bright: #e5c699;
+  --fl-ivory: #f6f0e9;
+  --fl-muted: #6e5f63;
+  --fl-rule: rgba(100, 45, 61, 0.16);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--fl-ivory);
+  border-top: 1px solid var(--fl-rule);
+  border-bottom: 1px solid var(--fl-rule);
+}
+
+.panel-advocates-section .section-container {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.panel-advocates-status {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--fl-muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+/* =========================================
+   CONTINUOUS HORIZONTAL MARQUEE (NO FADE)
+========================================= */
+
+.panel-advocates-marquee {
+  position: relative;
+  width: 100%;
+  margin-top: 44px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(198, 164, 119, 0.45);
+  border-bottom: 1px solid rgba(198, 164, 119, 0.45);
+  overflow: hidden;
+}
+
+.panel-advocates-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation:
+    panelStripGlide
+    calc(max(var(--panel-count, 6), 4) * 6.5s)
+    linear
+    infinite;
+}
+
+.panel-advocates-marquee:hover .panel-advocates-track,
+.panel-advocates-marquee:focus-within .panel-advocates-track {
+  animation-play-state: paused;
+}
+
+@keyframes panelStripGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.panel-logo-slot {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* =========================================
+   OPEN LOGO + NAME BELOW (NO CARD)
+========================================= */
+
+.panel-logo-entry {
+  margin: 0;
+  width: 220px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.panel-logo-img-wrap {
+  width: 100%;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-logo-img-wrap img {
+  max-width: 168px;
+  max-height: 76px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.panel-logo-entry:hover .panel-logo-img-wrap img {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.panel-logo-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.panel-logo-no {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--fl-gold);
+}
+
+.panel-logo-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--fl-wine);
+  max-width: 190px;
+  transition: color 0.3s ease;
+}
+
+.panel-logo-entry:hover .panel-logo-name {
+  color: var(--fl-burgundy);
+}
+
+/* THIN VERTICAL GOLD HAIRLINE */
+
+.panel-logo-sep {
+  display: inline-block;
+  width: 1px;
+  height: 68px;
+  margin: 0 22px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(198, 164, 119, 0.65),
+    transparent
+  );
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .panel-advocates-section,
+[data-theme="dark"] .panel-advocates-section,
+.dark-theme .panel-advocates-section,
+body.dark .panel-advocates-section {
+  --fl-ivory: #291923;
+  --fl-wine: #f6f0e9;
+  --fl-muted: #d8c9c5;
+  --fl-rule: rgba(198, 164, 119, 0.22);
+}
+
+html[data-theme="dark"] .panel-logo-img-wrap img,
+[data-theme="dark"] .panel-logo-img-wrap img,
+.dark-theme .panel-logo-img-wrap img,
+body.dark .panel-logo-img-wrap img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 1px rgba(255, 253, 249, 0.45));
+}
+
+html[data-theme="dark"] .panel-logo-entry:hover .panel-logo-name,
+[data-theme="dark"] .panel-logo-entry:hover .panel-logo-name,
+.dark-theme .panel-logo-entry:hover .panel-logo-name,
+body.dark .panel-logo-entry:hover .panel-logo-name {
+  color: var(--fl-gold-bright);
+}
+
+/* =========================================
+   RESPONSIVE & REDUCED MOTION
+========================================= */
+
+@media (max-width: 640px) {
+  .panel-advocates-marquee {
+    margin-top: 30px;
+    padding: 20px 0;
+  }
+
+  .panel-logo-entry {
+    width: 176px;
+    gap: 10px;
+  }
+
+  .panel-logo-img-wrap {
+    height: 66px;
+  }
+
+  .panel-logo-img-wrap img {
+    max-width: 138px;
+    max-height: 62px;
+  }
+
+  .panel-logo-name {
+    font-size: 13px;
+  }
+
+  .panel-logo-sep {
+    height: 54px;
+    margin: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-advocates-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 24px 16px;
+  }
+
+  .panel-logo-sep {
+    display: none;
+  }
+}
