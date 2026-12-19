@@ -20,11 +20,12 @@ Pehle backend deploy karo, uske baad teeno frontends. Frontends ko Railway API U
 1. Code GitHub par push karo. `.env` files commit mat karna.
 2. [Railway](https://railway.app) par naya project banao aur GitHub repo connect karo.
 3. Service settings:
-   - **Root Directory:** `shinde_mane_associates/backend`
+   - **Root Directory:** `/backend`
    - Railway `Dockerfile` detect karega. Agar Dockerfile use na ho, yeh commands set karo:
      - Build: `npm ci && npm run build`
      - Start: `npm run start:prod`
      - Healthcheck path: `/api/health`
+   - Root Directory `/` mat chhodna. Repo root par `package.json` nahi hai, isliye Railpack build prepare nahi kar pata.
 4. Variables tab mein yeh values daalo. Local `backend/.env` se copy kar sakte ho, lekin production secrets strong rakho.
 
 ```
@@ -71,15 +72,15 @@ Har project mein:
 
 ### Project A — Public website
 
-- Root Directory: `shinde_mane_associates/frontend/public-web`
+- Root Directory: `frontend/public-web`
 
 ### Project B — Website admin dashboard
 
-- Root Directory: `shinde_mane_associates/frontend/web-dashboard`
+- Root Directory: `frontend/web-dashboard`
 
 ### Project C — Legal dashboard
 
-- Root Directory: `shinde_mane_associates/frontend/legal-dashboard`
+- Root Directory: `frontend/legal-dashboard`
 
 Har project deploy hone ke baad uska Vercel URL Railway CORS variables mein daalo.
 
