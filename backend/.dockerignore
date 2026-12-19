@@ -5,7 +5,6 @@ coverage
 .gitignore
 .env
 .env.*
-uploads
 private-uploads
 *.md
 .agents

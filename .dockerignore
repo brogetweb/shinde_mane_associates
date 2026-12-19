@@ -7,7 +7,6 @@ frontend
 .git
 .gitignore
 *.md
-backend/uploads
 backend/private-uploads
 backend/.agents
 backend/.claude
