@@ -1,0 +1,13 @@
+frontend
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+.git
+.gitignore
+*.md
+backend/uploads
+backend/private-uploads
+backend/.agents
+backend/.claude

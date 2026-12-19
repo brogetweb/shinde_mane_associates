@@ -25,7 +25,8 @@ Pehle backend deploy karo, uske baad teeno frontends. Frontends ko Railway API U
      - Build: `npm ci && npm run build`
      - Start: `npm run start:prod`
      - Healthcheck path: `/api/health`
-   - Root Directory `/` mat chhodna. Repo root par `package.json` nahi hai, isliye Railpack build prepare nahi kar pata.
+   - Best setting: Root Directory `/backend`
+   - Agar Root Directory `/` reh jaye, repo root ka `Dockerfile` backend build karega.
 4. Variables tab mein yeh values daalo. Local `backend/.env` se copy kar sakte ho, lekin production secrets strong rakho.
 
 ```
