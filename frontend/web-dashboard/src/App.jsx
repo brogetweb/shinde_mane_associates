@@ -1,86 +1,217 @@
 
-// // import {
-// //   BrowserRouter,
-// //   Routes,
-// //   Route,
-// //   Navigate,
-// //   useParams,
-// // } from 'react-router-dom';
+// // // import {
+// // //   BrowserRouter,
+// // //   Routes,
+// // //   Route,
+// // //   Navigate,
+// // //   useParams,
+// // // } from 'react-router-dom';
 
-// // import Login from './pages/Login';
-// // import Dashboard from './pages/Dashboard';
+// // // import Login from './pages/Login';
+// // // import Dashboard from './pages/Dashboard';
 
-// // import DashboardLayout from './layouts/DashboardLayout';
-// // import ContentManagement from './pages/ContentManagement';
+// // // import DashboardLayout from './layouts/DashboardLayout';
+// // // import ContentManagement from './pages/ContentManagement';
 
-// // import { isAuthenticated } from './services/auth';
+// // // import { isAuthenticated } from './services/auth';
 
-// // function ProtectedRoute({ children }) {
-// //   return isAuthenticated()
-// //     ? children
-// //     : <Navigate to="/login" replace />;
-// // }
+// // // function ProtectedRoute({ children }) {
+// // //   return isAuthenticated()
+// // //     ? children
+// // //     : <Navigate to="/login" replace />;
+// // // }
 
-// // function ContentPage() {
-// //   const { section } = useParams();
+// // // function ContentPage() {
+// // //   const { section } = useParams();
 
-// //   return <ContentManagement section={section} />;
-// // }
+// // //   return <ContentManagement section={section} />;
+// // // }
 
-// // function AdminRoutes() {
-// //   return (
-// //     <Routes>
+// // // function AdminRoutes() {
+// // //   return (
+// // //     <Routes>
 
-// //       <Route path="/login" element={<Login />} />
+// // //       <Route path="/login" element={<Login />} />
 
-// //       <Route
-// //         element={
-// //           <ProtectedRoute>
-// //             <DashboardLayout />
-// //           </ProtectedRoute>
-// //         }
-// //       >
+// // //       <Route
+// // //         element={
+// // //           <ProtectedRoute>
+// // //             <DashboardLayout />
+// // //           </ProtectedRoute>
+// // //         }
+// // //       >
 
-// //         <Route index element={<Dashboard />} />
+// // //         <Route index element={<Dashboard />} />
 
-// //         <Route
-// //           path="/content/:section"
-// //           element={<ContentPage />}
-// //         />
+// // //         <Route
+// // //           path="/content/:section"
+// // //           element={<ContentPage />}
+// // //         />
 
-// //       </Route>
+// // //       </Route>
 
-// //       <Route path="*" element={<Navigate to="/" replace />} />
+// // //       <Route path="*" element={<Navigate to="/" replace />} />
 
-// //     </Routes>
-// //   );
-// // }
+// // //     </Routes>
+// // //   );
+// // // }
 
-// // export default function App() {
+// // // export default function App() {
+// // //   return (
+// // //     <BrowserRouter>
+// // //       <AdminRoutes />
+// // //     </BrowserRouter>
+// // //   );
+// // // }
+
+
+
+// // import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+// // import DashboardLayout from "./layouts/DashboardLayout";
+// // import Dashboard from "./pages/Dashboard";
+// // import ContentManagement from "./pages/ContentManagement";
+
+// // function App() {
 // //   return (
 // //     <BrowserRouter>
-// //       <AdminRoutes />
+// //       <Routes>
+// //         <Route element={<DashboardLayout />}>
+// //           {/* Dashboard */}
+// //           <Route path="/" element={<Dashboard />} />
+
+// //           {/* Content Management Pages */}
+// //           <Route
+// //             path="/content/practice-areas"
+// //             element={
+// //               <ContentManagement
+// //                 section="practice-area"
+// //                 title="Practice Areas"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/expertise"
+// //             element={
+// //               <ContentManagement
+// //                 section="expertise"
+// //                 title="Areas of Expertise"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/team"
+// //             element={
+// //               <ContentManagement
+// //                 section="team"
+// //                 title="Our Team"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/about"
+// //             element={
+// //               <ContentManagement
+// //                 section="about"
+// //                 title="About Us"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/blogs"
+// //             element={
+// //               <ContentManagement
+// //                 section="blog"
+// //                 title="Blogs & News"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/achievements"
+// //             element={
+// //               <ContentManagement
+// //                 section="achievements"
+// //                 title="Achievements"
+// //               />
+// //             }
+// //           />
+
+// //           <Route
+// //             path="/content/office"
+// //             element={
+// //               <ContentManagement
+// //                 section="office"
+// //                 title="Office Information"
+// //               />
+// //             }
+// //           />
+
+// //           {/* Unknown routes */}
+// //           <Route path="*" element={<Navigate to="/" replace />} />
+// //         </Route>
+// //       </Routes>
 // //     </BrowserRouter>
 // //   );
 // // }
 
+// // export default App;
 
 
-// import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+// import {
+//   BrowserRouter,
+//   Routes,
+//   Route,
+//   Navigate,
+// } from "react-router-dom";
+
+// import Login from "./pages/Login";
 // import DashboardLayout from "./layouts/DashboardLayout";
 // import Dashboard from "./pages/Dashboard";
 // import ContentManagement from "./pages/ContentManagement";
+// import Statistics from "./pages/Statistics";
+
+// import { isAuthenticated } from "./services/auth";
+
+// // Protect dashboard pages
+// function ProtectedRoute({ children }) {
+//   return isAuthenticated() ? (
+//     children
+//   ) : (
+//     <Navigate to="/login" replace />
+//   );
+// }
 
 // function App() {
 //   return (
 //     <BrowserRouter>
 //       <Routes>
-//         <Route element={<DashboardLayout />}>
+
+//         {/* Public Login Page */}
+//         <Route path="/login" element={<Login />} />
+
+//         {/* Protected Dashboard Pages */}
+//         <Route
+//           element={
+//             <ProtectedRoute>
+//               <DashboardLayout />
+//             </ProtectedRoute>
+//           }
+//         >
 //           {/* Dashboard */}
 //           <Route path="/" element={<Dashboard />} />
 
-//           {/* Content Management Pages */}
+//           {/* Statistics */}
+// <Route
+//   path="/statistics"
+//   element={<Statistics />}
+// />
+//           {/* Practice Areas */}
 //           <Route
 //             path="/content/practice-areas"
 //             element={
@@ -91,6 +222,7 @@
 //             }
 //           />
 
+//           {/* Expertise */}
 //           <Route
 //             path="/content/expertise"
 //             element={
@@ -100,7 +232,15 @@
 //               />
 //             }
 //           />
-
+// <Route path="/content/courts" 
+// element={
+//               <ContentManagement
+//                 section="courts"
+//                 title="Courts"
+//               />
+//             }
+//             />
+//           {/* Team */}
 //           <Route
 //             path="/content/team"
 //             element={
@@ -111,6 +251,7 @@
 //             }
 //           />
 
+//           {/* About */}
 //           <Route
 //             path="/content/about"
 //             element={
@@ -121,6 +262,7 @@
 //             }
 //           />
 
+//           {/* Blogs */}
 //           <Route
 //             path="/content/blogs"
 //             element={
@@ -132,6 +274,35 @@
 //           />
 
 //           <Route
+//   path="/content/media-events"
+//   element={
+//     <ContentManagement
+//       section="media-event"
+//       title="Media & Events"
+//     />
+//   }
+// />
+
+// <Route
+//   path="/content/testimonials"
+//   element={
+//     <ContentManagement
+//       section="testimonial"
+//       title="Testimonials"
+//     />
+//   }
+// />
+// <Route
+//   path="/content/panel-advocates"
+//  element={
+//               <ContentManagement
+//                 section="panel"
+//                 title="Panel Advocates"
+//               />
+//             }
+// />
+//           {/* Achievements */}
+//           <Route
 //             path="/content/achievements"
 //             element={
 //               <ContentManagement
@@ -141,6 +312,19 @@
 //             }
 //           />
 
+          
+// <Route
+//   path="/content/case-statistics"
+//   element={
+//     <ContentManagement
+//       section="case-statistics"
+//       title="Case Statistics"
+//     />
+//   }
+// />
+
+
+//           {/* Office */}
 //           <Route
 //             path="/content/office"
 //             element={
@@ -150,10 +334,11 @@
 //               />
 //             }
 //           />
-
-//           {/* Unknown routes */}
-//           <Route path="*" element={<Navigate to="/" replace />} />
 //         </Route>
+
+//         {/* Unknown Routes */}
+//         <Route path="*" element={<Navigate to="/" replace />} />
+
 //       </Routes>
 //     </BrowserRouter>
 //   );
@@ -162,7 +347,7 @@
 // export default App;
 
 
-
+// for deafult login page 
 import {
   BrowserRouter,
   Routes,
@@ -170,50 +355,108 @@ import {
   Navigate,
 } from "react-router-dom";
 
+// Pages
 import Login from "./pages/Login";
-import DashboardLayout from "./layouts/DashboardLayout";
+import ResetPassword from "./pages/ResetPassword";
+
 import Dashboard from "./pages/Dashboard";
 import ContentManagement from "./pages/ContentManagement";
 import Statistics from "./pages/Statistics";
+import ChangePassword from "./pages/ChangePassword";
 
+// Layout
+import DashboardLayout from "./layouts/DashboardLayout";
+
+// Authentication
 import { isAuthenticated } from "./services/auth";
 
-// Protect dashboard pages
+// ==========================================
+// PROTECTED ROUTE
+// ==========================================
+
 function ProtectedRoute({ children }) {
-  return isAuthenticated() ? (
-    children
-  ) : (
-    <Navigate to="/login" replace />
-  );
+  if (!isAuthenticated()) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
 }
+
+// ==========================================
+// PUBLIC ROUTE
+// ==========================================
+
+function PublicRoute({ children }) {
+  if (isAuthenticated()) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return children;
+}
+
+// ==========================================
+// APP
+// ==========================================
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* Public Login Page */}
-        <Route path="/login" element={<Login />} />
+        {/* ==================================
+            PUBLIC ROUTES
+        ================================== */}
 
-        {/* Protected Dashboard Pages */}
+        {/* Default page */}
         <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
+
+        {/* Login */}
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+
+        {/* Reset Password */}
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
+        />
+
+        {/* ==================================
+            PROTECTED DASHBOARD ROUTES
+        ================================== */}
+
+        <Route
+          path="/dashboard"
           element={
             <ProtectedRoute>
               <DashboardLayout />
             </ProtectedRoute>
           }
         >
-          {/* Dashboard */}
-          <Route path="/" element={<Dashboard />} />
+
+          {/* Dashboard Home */}
+          <Route
+            index
+            element={<Dashboard />}
+          />
 
           {/* Statistics */}
-<Route
-  path="/statistics"
-  element={<Statistics />}
-/>
+          <Route
+            path="statistics"
+            element={<Statistics />}
+          />
+
           {/* Practice Areas */}
           <Route
-            path="/content/practice-areas"
+            path="content/practice-areas"
             element={
               <ContentManagement
                 section="practice-area"
@@ -222,9 +465,9 @@ function App() {
             }
           />
 
-          {/* Expertise */}
+          {/* Areas of Expertise */}
           <Route
-            path="/content/expertise"
+            path="content/expertise"
             element={
               <ContentManagement
                 section="expertise"
@@ -232,17 +475,21 @@ function App() {
               />
             }
           />
-<Route path="/content/courts" 
-element={
+
+          {/* Courts */}
+          <Route
+            path="content/courts"
+            element={
               <ContentManagement
                 section="courts"
                 title="Courts"
               />
             }
-            />
+          />
+
           {/* Team */}
           <Route
-            path="/content/team"
+            path="content/team"
             element={
               <ContentManagement
                 section="team"
@@ -251,9 +498,9 @@ element={
             }
           />
 
-          {/* About */}
+          {/* About Us */}
           <Route
-            path="/content/about"
+            path="content/about"
             element={
               <ContentManagement
                 section="about"
@@ -264,7 +511,7 @@ element={
 
           {/* Blogs */}
           <Route
-            path="/content/blogs"
+            path="content/blogs"
             element={
               <ContentManagement
                 section="blog"
@@ -273,37 +520,42 @@ element={
             }
           />
 
+          {/* Media and Events */}
           <Route
-  path="/content/media-events"
-  element={
-    <ContentManagement
-      section="media-event"
-      title="Media & Events"
-    />
-  }
-/>
+            path="content/media-events"
+            element={
+              <ContentManagement
+                section="media-event"
+                title="Media & Events"
+              />
+            }
+          />
 
-<Route
-  path="/content/testimonials"
-  element={
-    <ContentManagement
-      section="testimonial"
-      title="Testimonials"
-    />
-  }
-/>
-<Route
-  path="/content/panel-advocates"
- element={
+          {/* Testimonials */}
+          <Route
+            path="content/testimonials"
+            element={
+              <ContentManagement
+                section="testimonial"
+                title="Testimonials"
+              />
+            }
+          />
+
+          {/* Panel Advocates */}
+          <Route
+            path="content/panel-advocates"
+            element={
               <ContentManagement
                 section="panel"
                 title="Panel Advocates"
               />
             }
-/>
+          />
+
           {/* Achievements */}
           <Route
-            path="/content/achievements"
+            path="content/achievements"
             element={
               <ContentManagement
                 section="achievements"
@@ -312,21 +564,20 @@ element={
             }
           />
 
-          
-<Route
-  path="/content/case-statistics"
-  element={
-    <ContentManagement
-      section="case-statistics"
-      title="Case Statistics"
-    />
-  }
-/>
-
-
-          {/* Office */}
+          {/* Case Statistics */}
           <Route
-            path="/content/office"
+            path="content/case-statistics"
+            element={
+              <ContentManagement
+                section="case-statistics"
+                title="Case Statistics"
+              />
+            }
+          />
+
+          {/* Office Information */}
+          <Route
+            path="content/office"
             element={
               <ContentManagement
                 section="office"
@@ -334,10 +585,23 @@ element={
               />
             }
           />
+
+          {/* Change Password */}
+          <Route
+            path="change-password"
+            element={<ChangePassword />}
+          />
+
         </Route>
 
-        {/* Unknown Routes */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        {/* ==================================
+            UNKNOWN ROUTES
+        ================================== */}
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
 
       </Routes>
     </BrowserRouter>

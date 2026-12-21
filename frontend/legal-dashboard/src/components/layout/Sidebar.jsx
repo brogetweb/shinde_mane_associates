@@ -16,7 +16,7 @@ export default function Sidebar({ open, onClose, onLogout }) {
           </div>
 
           <div className="brand-text">
-            <h2>Mane & Shinde</h2>
+            <h2>Shinde & Mane</h2>
             <span>ASSOCIATES</span>
           </div>
 

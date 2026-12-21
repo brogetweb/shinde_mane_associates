@@ -1,79 +1,3 @@
-
-// import { Link } from "react-router-dom";
-// import SectionHeading from "../common/SectionHeading";
-// import { ArrowUpRight } from "lucide-react";
-// import useAboutContent from "../../hooks/useAboutContent";
-
-// export default function AboutSection() {
-//   const { aboutContent, loading, error } = useAboutContent();
-
-//   if (loading) {
-//     return (
-//       <section
-//         className="about-section section-padding"
-//         id="about-preview"
-//       >
-//         <div className="section-container">
-//           <p>Loading about section...</p>
-//         </div>
-//       </section>
-//     );
-//   }
-
-//   if (error || !aboutContent) {
-//     return (
-//       <section
-//         className="about-section section-padding"
-//         id="about-preview"
-//       >
-//         <div className="section-container">
-//           <p>{error || "About content is unavailable."}</p>
-//         </div>
-//       </section>
-//     );
-//   }
-
-//   return (
-//     <section
-//       className="about-section section-padding"
-//       id="about-preview"
-//     >
-//       <div className="section-container about-grid">
-
-//         <div className="about-visual">
-//           <div className="about-image" />
-
-//           <div className="about-image-caption">
-//             <span>MS</span>
-//             <p>Principle · Precision · Purpose</p>
-//           </div>
-//         </div>
-
-//         <div className="about-content">
-//           <SectionHeading
-//             eyebrow="Who We Are"
-//             title={aboutContent.previewTitle}
-//           />
-
-//           {aboutContent.previewDescription?.map(
-//             (paragraph, index) => (
-//               <p className="about-description" key={index}>
-//                 {paragraph}
-//               </p>
-//             )
-//           )}
-
-//           <Link to="/about" className="text-link">
-//             More About Our Firm
-//             <ArrowUpRight size={16} />
-//           </Link>
-//         </div>
-
-//       </div>
-//     </section>
-//   );
-// }
-
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -143,7 +67,7 @@ export default function AboutSection() {
   const welcome =
     content?.welcome ||
     content?.eyebrow ||
-    "WELCOME TO MANE, SHINDE & ASSOCIATES";
+    "WELCOME TO SHINDE & MANE ASSOCIATES";
 
   const heading =
     content?.heading ||
@@ -205,9 +129,9 @@ export default function AboutSection() {
     AboutUsImg;
 
   const firmLabelTop =
-    content?.firmShortName || aboutContent?.firmShortName || "MANE, SHINDE";
+    content?.firmShortName || aboutContent?.firmShortName || "SHINDE & MANE";
   const firmLabelBottom =
-    content?.firmSubName || aboutContent?.firmSubName || "& ASSOCIATES";
+    content?.firmSubName || aboutContent?.firmSubName || " ASSOCIATES";
 
   return (
     <section

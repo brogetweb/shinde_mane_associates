@@ -75,8 +75,9 @@ function Preloader() {
         </div>
 
         <div className="msa-loader-brand">
-          <h1>MANE, SHINDE</h1>
+          <h1>SHINDE</h1>
           <span className="msa-loader-ampersand">&</span>
+          <h1>MANE</h1>
           <h2>ASSOCIATES</h2>
         </div>
 

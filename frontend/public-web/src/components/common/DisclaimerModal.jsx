@@ -138,7 +138,7 @@ function DisclaimerModal() {
           <span className="disclaimer-decoration-line" />
         </div>
 
-        <div className="disclaimer-firm-name">MANE, SHINDE &amp; ASSOCIATES</div>
+        <div className="disclaimer-firm-name">MANE &amp; SHINDE ASSOCIATES</div>
 
         <span className="disclaimer-subtitle">
           ADVOCATES &amp; LEGAL CONSULTANTS

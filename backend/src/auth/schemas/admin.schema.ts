@@ -5,10 +5,15 @@ export type AdminDocument = HydratedDocument<Admin>;
 
 @Schema({ timestamps: true })
 export class Admin {
-  @Prop({ required: true, trim: true })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+  })
   name: string;
 
   @Prop({
+    type: String,
     required: true,
     unique: true,
     lowercase: true,
@@ -16,11 +21,34 @@ export class Admin {
   })
   email: string;
 
-  @Prop({ required: true, select: false })
+  @Prop({
+    type: String,
+    required: true,
+    select: false,
+  })
   password: string;
 
-  @Prop({ default: true })
+  @Prop({
+    type: Boolean,
+    default: true,
+  })
   active: boolean;
+
+  // Password reset token hash
+  @Prop({
+    type: String,
+    default: null,
+    select: false,
+  })
+  resetTokenHash: string | null;
+
+  // Password reset token expiry
+  @Prop({
+    type: Date,
+    default: null,
+    select: false,
+  })
+  resetTokenExpiresAt: Date | null;
 }
 
 export const AdminSchema = SchemaFactory.createForClass(Admin);

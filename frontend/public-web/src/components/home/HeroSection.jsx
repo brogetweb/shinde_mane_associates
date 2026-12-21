@@ -1,46 +1,3 @@
-
-// import { Link } from "react-router-dom";
-
-// function HeroSection() {
-//   return (
-//     <section className="hero">
-//       <div className="section-container">
-//         <div className="hero-content">
-
-//           <span className="hero-label">
-//             MANE & SHINDE ASSOCIATES
-//           </span>
-
-//           <h1>
-//             Legal Excellence.
-//             <br />
-//             <span>Built on Trust.</span>
-//           </h1>
-
-//           <p>
-//             Dedicated legal counsel and thoughtful representation
-//             for individuals, businesses and organizations.
-//             We believe in clarity, integrity and commitment.
-//           </p>
-
-//           <div className="hero-actions">
-//             <Link to="/contact" className="button-primary">
-//               Schedule a Consultation
-//             </Link>
-
-//             <Link to="/practice-areas" className="button-outline">
-//               Explore Our Practice
-//             </Link>
-//           </div>
-
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
-// export default HeroSection;
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -59,7 +16,7 @@ const heroSlides = [
     image:
       "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=2000&q=90",
     icon: Scale,
-    eyebrow: "MANE & SHINDE ASSOCIATES",
+    eyebrow: "SHINDE & MANE ASSOCIATES",
     title: ["Legal Excellence.", "Built on Trust."],
     description:
       "Dedicated legal counsel and thoughtful representation for individuals, businesses and organizations. We believe in clarity, integrity and commitment.",
@@ -72,7 +29,7 @@ const heroSlides = [
     image:
       "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=2000&q=90",
     icon: Landmark,
-    eyebrow: "MANE & SHINDE ASSOCIATES",
+    eyebrow: "SHINDE & MANE ASSOCIATES",
     title: ["Thoughtful Counsel.", "Principled Advocacy."],
     description:
       "Dedicated legal counsel and thoughtful representation for individuals, businesses and organizations. We believe in clarity, integrity and commitment.",
@@ -85,7 +42,7 @@ const heroSlides = [
     image:
       "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=2000&q=90",
     icon: Gavel,
-    eyebrow: "MANE & SHINDE ASSOCIATES",
+    eyebrow: "SHINDE & MANE ASSOCIATES",
     title: ["Strategic Guidance.", "Lasting Confidence."],
     description:
       "Dedicated legal counsel and thoughtful representation for individuals, businesses and organizations. We believe in clarity, integrity and commitment.",
@@ -234,7 +191,7 @@ export default function HeroSection() {
             </div>
 
             <div className="hero-image-caption">
-              <span>MANE &amp; SHINDE ASSOCIATES</span>
+              <span>SHINDE  &amp; MANE ASSOCIATES</span>
               <p>{currentSlide.tag}</p>
             </div>
           </div>
