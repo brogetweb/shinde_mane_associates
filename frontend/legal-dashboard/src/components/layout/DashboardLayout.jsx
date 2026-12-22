@@ -8,6 +8,7 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [theme, setTheme] = useState(
     localStorage.getItem("dashboardTheme") || "light"
   );
@@ -33,6 +34,13 @@ export default function DashboardLayout() {
         onClose={() => setSidebarOpen(false)}
         onLogout={logout}
       />
+
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
       <main className="dashboard-main">
         <Header

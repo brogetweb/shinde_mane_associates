@@ -1,35 +1,65 @@
+
 import {
   LayoutDashboard,
   BriefcaseBusiness,
+  Files,
+  CalendarDays,
   FolderOpen,
+  FileSpreadsheet,
+  Settings,
   Users,
-  Settings
+   ChartNoAxesCombined,
 } from "lucide-react";
 
 export const navigationItems = [
   {
-    label: "Overview",
+    label: "Dashboard",
     path: "/",
-    icon: LayoutDashboard
+    icon: LayoutDashboard,
   },
   {
-    label: "Cases",
+    label: "Case Overview",
+    path: "/case-overview",
+    icon: BriefcaseBusiness,
+  },
+  {
+    label: "All Cases",
     path: "/cases",
-    icon: BriefcaseBusiness
+    icon: BriefcaseBusiness,
+  },
+  {
+    label: "Hearing Calendar",
+    path: "/hearings",
+    icon: CalendarDays,
+  },
+  {
+  label: "Cases Analytics",
+  path: "/cases-analytics",
+  icon: ChartNoAxesCombined,
+},
+  {
+    label: "Case Documents",
+    path: "/case-documents",
+    icon: FolderOpen,
+  },
+  {
+    label: "Case Reports",
+    path: "/case-reports",
+    icon: FileSpreadsheet,
   },
   {
     label: "Documents",
     path: "/documents",
-    icon: FolderOpen
+    icon: Files,
   },
   {
     label: "Career Applications",
     path: "/career",
-    icon: Users
+    icon: Users,
   },
   {
     label: "Settings",
     path: "/settings",
-    icon: Settings
-  }
+    icon: Settings,
+  },
 ];
